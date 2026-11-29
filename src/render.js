@@ -229,7 +229,9 @@ ${
   const wipHtml = wip.length
     ? `<section class="wrap wip line">
 <div class="sec-head"><h2 class="up small-h">${esc(s.wipHeading || 'Working right now on')}</h2><span class="mono muted">WIP</span></div>
-<div class="wip-grid">${wip.map((im, i) => `<button type="button" class="wip-item" data-zoom-src="${esc(asset(base, im.src))}" aria-label="Open WIP image ${i + 1}">${img(base, im, 'Work in progress', 'cover')}</button>`).join('')}</div>
+<div class="wip-grid">${wip.map((im, i) => (im.type === 'video' && im.video?.parts?.length
+      ? `<button type="button" class="wip-item is-video" data-video="${esc(JSON.stringify(im.video.parts.map((x) => asset(base, x))))}" data-video-type="${esc(im.video.mime || 'video/mp4')}" aria-label="Play WIP video ${i + 1}">${img(base, im, 'Work in progress video', 'cover')}<span class="play" aria-hidden="true">▶</span></button>`
+      : `<button type="button" class="wip-item" data-zoom-src="${esc(asset(base, im.src))}" aria-label="Open WIP image ${i + 1}">${img(base, im, 'Work in progress', 'cover')}</button>`)).join('')}</div>
 </section>`
     : '';
 
@@ -272,7 +274,7 @@ function zoomDialog() {
   return `<dialog class="zoom" aria-label="Full screen image">
 <div class="zoom-bar"><span class="mono muted" data-zoom-label>100%</span>
 <div class="zoom-btns"><button type="button" class="iconbtn" data-zoom-out aria-label="Zoom out">−</button><button type="button" class="iconbtn" data-zoom-in aria-label="Zoom in">+</button><button type="button" class="iconbtn" data-zoom-close aria-label="Close">${icon.close}</button></div></div>
-<div class="zoom-area"><img alt="" data-zoom-img></div>
+<div class="zoom-area"><img alt="" data-zoom-img><video data-zoom-video muted loop playsinline controls hidden></video></div>
 </dialog>`;
 }
 

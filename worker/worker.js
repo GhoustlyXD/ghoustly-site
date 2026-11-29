@@ -155,7 +155,7 @@ async function publish(gh, env, { content, contentSha, files = [], message }) {
   }
   const tree = [];
   for (const f of files) {
-    if (!/^images\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.webp$/.test(f.path)) throw new Error('Bad file path: ' + f.path);
+    if (!/^images\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.(webp|part)$/.test(f.path)) throw new Error('Bad file path: ' + f.path);
     const blob = await gh.req(`/repos/${env.REPO}/git/blobs`, { method: 'POST', body: { content: f.data, encoding: 'base64' } });
     tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
   }

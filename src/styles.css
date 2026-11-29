@@ -132,6 +132,11 @@ a.client:hover { color: var(--text); }
 .small-h { font-size: 15px !important; }
 .wip { padding-bottom: 48px; }
 .wip-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.wip-item.is-video { position: relative; cursor: pointer; }
+.wip-item video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wip-item .play { position: absolute; left: 10px; bottom: 10px; z-index: 1; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; background: var(--chip); color: var(--text); }
+.wip-item.playing .play { opacity: 0.8; }
+.zoom-area video { width: 92vw; max-height: 85vh; }
 .wip-item { padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); cursor: zoom-in; aspect-ratio: 16 / 9; }
 .work { padding-bottom: 40px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }

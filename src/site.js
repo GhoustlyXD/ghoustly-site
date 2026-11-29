@@ -176,6 +176,7 @@ function swipe(el, cb) {
 
 // Full-screen zoom dialog, shared by WIP images and the project gallery.
 let openZoom = () => {};
+let openZoomVideo = () => {};
 function initZoom() {
   const dlg = $('dialog.zoom');
   if (!dlg) return;
@@ -188,11 +189,23 @@ function initZoom() {
     area.classList.toggle('zoomed', z > 1);
     label.textContent = Math.round(z * 100) + '%';
   };
+  const vid = $('[data-zoom-video]', dlg);
+  const zoomBtns = $('.zoom-btns', dlg);
+  const show = () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); };
   openZoom = (src, alt) => {
+    vid.hidden = true; vid.pause(); img.hidden = false;
+    $$('[data-zoom-in],[data-zoom-out]', zoomBtns).forEach((b) => (b.hidden = false));
     img.src = src; img.alt = alt || '';
     z = 1; apply();
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    show();
   };
+  openZoomVideo = (url) => {
+    img.hidden = true; vid.hidden = false; label.textContent = 'Video';
+    $$('[data-zoom-in],[data-zoom-out]', zoomBtns).forEach((b) => (b.hidden = true));
+    vid.src = url; vid.play().catch(() => {});
+    show();
+  };
+  dlg.addEventListener('close', () => vid.pause());
   $('[data-zoom-in]', dlg).addEventListener('click', () => { z = Math.min(4, z + 0.5); apply(); });
   $('[data-zoom-out]', dlg).addEventListener('click', () => { z = Math.max(1, z - 0.5); apply(); });
   $('[data-zoom-close]', dlg).addEventListener('click', () => dlg.close());
@@ -204,6 +217,42 @@ function initZoom() {
     if (z > 1) { area.scrollLeft = fx * img.offsetWidth - area.clientWidth / 2; area.scrollTop = fy * img.offsetHeight - area.clientHeight / 2; }
   });
   $$('[data-zoom-src]').forEach((b) => b.addEventListener('click', () => openZoom(b.dataset.zoomSrc, 'Work in progress')));
+}
+
+// WIP videos: stored in small parts, joined in the browser, played muted in a loop once visible.
+function initWipVideos() {
+  const items = $$('.wip-item[data-video]');
+  if (!items.length) return;
+  const load = async (b) => {
+    if (b._url) return b._url;
+    if (!b._loading) {
+      b._loading = (async () => {
+        const parts = JSON.parse(b.dataset.video);
+        const bufs = await Promise.all(parts.map(async (u) => { const r = await fetch(u); if (!r.ok) throw new Error('video part ' + r.status); return r.arrayBuffer(); }));
+        b._url = URL.createObjectURL(new Blob(bufs, { type: b.dataset.videoType || 'video/mp4' }));
+        return b._url;
+      })();
+    }
+    return b._loading;
+  };
+  const play = async (b) => {
+    try {
+      const url = await load(b);
+      if (!b._video) {
+        const v = document.createElement('video');
+        Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, src: url, className: 'cover' });
+        v.setAttribute('aria-hidden', 'true');
+        b.prepend(v); b._video = v; b.classList.add('playing');
+      }
+      b._video.play().catch(() => {});
+    } catch (e) { /* keep the poster image */ }
+  };
+  items.forEach((b) => b.addEventListener('click', async () => { try { openZoomVideo(await load(b)); } catch (e) {} }));
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) play(e.target); else if (e.target._video) e.target._video.pause();
+  }), { rootMargin: '200px 0px' });
+  items.forEach((b) => io.observe(b));
 }
 
 function initGallery() {
@@ -281,7 +330,7 @@ function initCopyLink() {
 
 function init() {
   initTheme(); initClock(); initImages(); initFilters(); initMore();
-  initTileCycle(); initFeatured(); initReviews(); initZoom(); initGallery(); initCopyLink();
+  initTileCycle(); initFeatured(); initReviews(); initZoom(); initWipVideos(); initGallery(); initCopyLink();
 }
 
 // Admin preview: ?preview=1 re-renders the page from the unsaved draft kept by the admin panel.

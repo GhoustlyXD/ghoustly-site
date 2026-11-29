@@ -171,7 +171,7 @@ function render() {
 function buildTop() {
   const s = content.site;
   const st = busy || processing ? 'busy' : dirty() ? 'dirty' : '';
-  const statusText = busy || (processing ? 'Procesando imagen…' : dirty() ? 'Cambios sin publicar' : 'Todo publicado');
+  const statusText = busy || (processing ? (busyText || 'Procesando imagen…') : dirty() ? 'Cambios sin publicar' : 'Todo publicado');
   const slot = (d) => () => { s.slotsFilled = Math.max(0, Math.min(Number(s.slotsTotal) || 0, (Number(s.slotsFilled) || 0) + d)); renderTop(); };
   const top = h('div', { class: 'top' },
     h('div', { class: 'top-in' },
@@ -339,10 +339,10 @@ function tagsEditor(p) {
 // The image list that receives Ctrl+V. The last list you touched (or the main one when it opens).
 let pasteTarget = null;
 document.addEventListener('paste', (e) => {
-  const files = [...(e.clipboardData?.items || [])].filter((it) => it.kind === 'file' && it.type.startsWith('image/')).map((it) => it.getAsFile()).filter(Boolean);
+  const files = [...(e.clipboardData?.items || [])].filter((it) => it.kind === 'file' && (it.type.startsWith('image/') || (pasteTarget?.video && it.type.startsWith('video/')))).map((it) => it.getAsFile()).filter(Boolean);
   if (!files.length || !pasteTarget || !pasteTarget.wrap.isConnected) return;
   e.preventDefault();
-  pasteTarget.add(files.map((f, i) => (f.name && f.name !== 'image.png' ? f : new File([f], `pasted-${Date.now()}-${i}.png`, { type: f.type }))));
+  pasteTarget.add(files.map((f, i) => (f.name && f.name !== 'image.png' ? f : new File([f], `pasted-${Date.now()}-${i}.${f.type.startsWith('video/') ? 'mp4' : 'png'}`, { type: f.type }))));
 });
 
 async function pasteFromClipboard(add) {
@@ -359,28 +359,28 @@ async function pasteFromClipboard(add) {
   }
 }
 
-function imageList(owner, key, isProject, primary) {
+function imageList(owner, key, isProject, primary, opts = {}) {
   owner[key] = owner[key] || [];
   const wrap = h('div', { class: 'imgs' });
   const add = async (files) => {
     for (const f of files) {
       try {
-        const entry = await addImage(f, isProject ? owner : null);
-        owner[key].push(entry); draw();
+        const entry = opts.video && f.type.startsWith('video/') ? await addVideo(f) : await addImage(f, isProject ? owner : null);
+        if (entry) { owner[key].push(entry); draw(); }
       } catch (e) { toast('No se pudo procesar ' + (f.name || 'la imagen') + ': ' + (e?.message || 'formato no compatible')); }
     }
     render();
   };
-  const target = { wrap, add };
+  const target = { wrap, add, video: !!opts.video };
   if (primary) pasteTarget = target;
   wrap.addEventListener('pointerdown', () => (pasteTarget = target));
   wrap.addEventListener('focusin', () => (pasteTarget = target));
   const draw = () => {
     wrap.replaceChildren(
       ...owner[key].map((im, i) => h('div', { class: 'img', 'data-i': i, style: { backgroundImage: `url("${imgUrl(im.thumb || im.src)}")` } },
-        h('span', { class: 'n mono' }, i + 1),
-        h('button', { class: 'x', type: 'button', 'aria-label': 'Quitar imagen ' + (i + 1), onclick: () => { owner[key].splice(i, 1); draw(); } }, '✕'))),
-      dropZone(add),
+        h('span', { class: 'n mono' }, im.type === 'video' ? `${i + 1} · ▶ vídeo` : i + 1),
+        h('button', { class: 'x', type: 'button', 'aria-label': 'Quitar ' + (im.type === 'video' ? 'vídeo ' : 'imagen ') + (i + 1), onclick: () => { owner[key].splice(i, 1); draw(); } }, '✕'))),
+      dropZone(add, opts.video),
       h('button', { class: 'drop paste', type: 'button', onclick: () => { pasteTarget = target; pasteFromClipboard(add); } }, 'Pegar imagen', h('br'), h('span', { class: 'mono' }, 'o Ctrl+V')));
   };
   if (window.Sortable) Sortable.create(wrap, { animation: 150, delay: 180, delayOnTouchOnly: true, draggable: '.img', filter: '.x', preventOnFilter: false,
@@ -389,12 +389,12 @@ function imageList(owner, key, isProject, primary) {
   return wrap;
 }
 
-function dropZone(onFiles) {
-  const input = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: (e) => { onFiles([...e.target.files]); e.target.value = ''; } });
-  const z = h('button', { class: 'drop', type: 'button', onclick: () => input.click() }, 'Añadir imágenes', h('br'), '(o arrástralas aquí)', input);
+function dropZone(onFiles, video) {
+  const input = h('input', { type: 'file', accept: video ? 'image/*,video/*' : 'image/*', multiple: true, hidden: true, onchange: (e) => { onFiles([...e.target.files]); e.target.value = ''; } });
+  const z = h('button', { class: 'drop', type: 'button', onclick: () => input.click() }, video ? 'Añadir imágenes o vídeos' : 'Añadir imágenes', h('br'), '(o arrástralos aquí)', input);
   z.addEventListener('dragover', (e) => { e.preventDefault(); z.classList.add('over'); });
   z.addEventListener('dragleave', () => z.classList.remove('over'));
-  z.addEventListener('drop', (e) => { e.preventDefault(); z.classList.remove('over'); onFiles([...e.dataTransfer.files].filter((f) => f.type.startsWith('image/'))); });
+  z.addEventListener('drop', (e) => { e.preventDefault(); z.classList.remove('over'); onFiles([...e.dataTransfer.files].filter((f) => f.type.startsWith('image/') || (video && f.type.startsWith('video/')))); });
   return z;
 }
 
@@ -467,6 +467,80 @@ async function compressOriginal(file) {
   return { blob: file, ext: ext.length >= 2 ? ext : 'png' };
 }
 
+// ---------- short WIP videos: re-encoded in the browser, stored in ~1 MB parts ----------
+const VIDEO_MAX_SECONDS = 20;
+const VIDEO_PART = 1024 * 1024;
+async function addVideo(file) {
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast('Tu navegador no puede convertir vídeos. Prueba con Chrome en el ordenador.'); return null; }
+  processing++; renderTop();
+  const srcUrl = URL.createObjectURL(file);
+  try {
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = srcUrl;
+    await new Promise((ok, bad) => { v.onloadeddata = ok; v.onerror = () => bad(new Error('formato de vídeo no compatible')); });
+    const sc = Math.min(1, 1280 / v.videoWidth, 720 / v.videoHeight);
+    const w = Math.round(v.videoWidth * sc / 2) * 2, hh = Math.round(v.videoHeight * sc / 2) * 2;
+    const c = canvas(w, hh); const ctx = c.getContext('2d');
+    ctx.drawImage(v, 0, 0, w, hh);
+    // poster (first frame) like any other image
+    const poster = await toBlob(c, 0.85);
+    const tw = Math.min(640, w), th = canvas(tw, Math.round(hh * tw / w));
+    th.getContext('2d').drawImage(c, 0, 0, th.width, th.height);
+    const thumb = await toBlob(th, 0.8);
+    const lq = canvas(24, Math.max(1, Math.round(24 * hh / w))); lq.getContext('2d').drawImage(c, 0, 0, lq.width, lq.height);
+    // re-encode (no audio) in real time
+    const types = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    const mime = types.find((t) => MediaRecorder.isTypeSupported(t));
+    if (!mime) throw new Error('el navegador no puede grabar vídeo');
+    const rec = new MediaRecorder(c.captureStream(30), { mimeType: mime, videoBitsPerSecond: 1500000 });
+    const chunks = [];
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    const stopped = new Promise((r) => (rec.onstop = r));
+    const limit = Math.min(isFinite(v.duration) ? v.duration : VIDEO_MAX_SECONDS, VIDEO_MAX_SECONDS);
+    v.currentTime = 0;
+    await v.play();
+    rec.start(250);
+    await new Promise((done) => {
+      const frame = () => {
+        ctx.drawImage(v, 0, 0, w, hh);
+        const pct = Math.min(99, Math.round((v.currentTime / limit) * 100));
+        setBusyText(`Procesando vídeo… ${pct}%`);
+        if (v.ended || v.currentTime >= limit) return done();
+        if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(frame); else requestAnimationFrame(frame);
+      };
+      v.onended = () => done();
+      frame();
+    });
+    v.pause(); rec.stop(); await stopped;
+    const type = mime.split(';')[0];
+    const blob = new Blob(chunks, { type });
+    if (!blob.size) throw new Error('no se pudo grabar el vídeo');
+    const key = uid();
+    const ext = 'part';
+    const parts = [];
+    for (let i = 0, n = 0; i < blob.size; i += VIDEO_PART, n++) {
+      const path = `images/wip/${key}-v${n}.${ext}`;
+      const part = blob.slice(i, i + VIDEO_PART);
+      pending.set(path, { blob: part, url: URL.createObjectURL(part) });
+      parts.push(path);
+    }
+    const src = `images/wip/${key}.webp`, thumbPath = `images/wip/${key}-thumb.webp`;
+    pending.set(src, { blob: poster, url: URL.createObjectURL(poster) });
+    pending.set(thumbPath, { blob: thumb, url: URL.createObjectURL(thumb) });
+    const mb = (blob.size / 1048576).toFixed(1);
+    toast(`Vídeo listo (${Math.round(limit)} s, ${mb} MB). Pulsa Publicar cuando quieras.`);
+    return { type: 'video', src, thumb: thumbPath, lqip: lq.toDataURL('image/webp', 0.5), video: { parts, mime: type, w, h: hh } };
+  } catch (e) {
+    toast('No se pudo procesar el vídeo: ' + (e?.message || 'error desconocido'), 7000);
+    return null;
+  } finally {
+    URL.revokeObjectURL(srcUrl);
+    processing--; setBusyText(''); renderTop();
+  }
+}
+let busyText = '';
+function setBusyText(t) { if (t === busyText) return; busyText = t; renderTop(); }
+
 // When a project's watermark setting changed, rebuild its images from the stored originals.
 async function applyWatermarkChanges() {
   let skipped = 0;
@@ -516,8 +590,8 @@ function viewSite(main) {
 // ---------- WIP ----------
 function viewWip(main) {
   main.append(h('section', { class: 'panel' }, h('h2', {}, 'Working right now on'),
-    h('p', { class: 'hint' }, 'Capturas de lo que estás haciendo ahora. Sin marca de agua. Si no hay ninguna, la sección no aparece.'),
-    imageList(content, 'wip', false, true)));
+    h('p', { class: 'hint' }, 'Capturas o vídeos cortos de lo que estás haciendo ahora. Los vídeos se comprimen aquí mismo (720p, sin sonido, máx. 20 s) y en la web se ven en bucle. Mientras se procesa un vídeo, no cambies de pestaña. Si no hay nada, la sección no aparece.'),
+    imageList(content, 'wip', false, true, { video: true })));
 }
 
 // ---------- Clients & reviews ----------
@@ -751,7 +825,7 @@ function viewHistory(main) {
 // ---------- preview & publish ----------
 function openPreview() {
   const draft = clean(content);
-  const swap = (im) => im && { ...im, src: imgUrl(im.src), thumb: imgUrl(im.thumb || im.src) };
+  const swap = (im) => im && { ...im, src: imgUrl(im.src), thumb: imgUrl(im.thumb || im.src), ...(im.video ? { video: { ...im.video, parts: im.video.parts.map(imgUrl) } } : {}) };
   draft.projects.forEach((p) => { p.images = (p.images || []).map(swap); p.wireframes = (p.wireframes || []).map(swap); if (!p.slug) p.slug = 'draft'; });
   draft.wip = (draft.wip || []).map(swap);
   try { localStorage.setItem('ghoustly-preview', JSON.stringify(draft)); }
@@ -763,7 +837,7 @@ const toB64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); 
 
 function usedPaths(c) {
   const set = new Set();
-  const add = (im) => { if (im) { set.add(im.src); if (im.thumb) set.add(im.thumb); if (im.orig) set.add(im.orig); } };
+  const add = (im) => { if (im) { set.add(im.src); if (im.thumb) set.add(im.thumb); if (im.orig) set.add(im.orig); (im.video?.parts || []).forEach((x) => set.add(x)); } };
   c.projects.forEach((p) => { (p.images || []).forEach(add); (p.wireframes || []).forEach(add); });
   (c.wip || []).forEach(add);
   (c.clients || []).forEach((x) => { if (x && x.icon) set.add(x.icon); });
@@ -824,7 +898,8 @@ async function publish() {
   } catch (e) {
     queued = false;
     setBusy('');
-    const msg = e?.message || e?.target?.error?.message || String(e);
+    let msg = e?.message || e?.target?.error?.message || String(e);
+    if (/Bad file path: .*\.part/.test(msg)) msg = 'para subir vídeos, tu Worker de Cloudflare necesita el código nuevo (mira el README)';
     if (msg !== 'unauthorized') toast('No se pudo publicar: ' + msg + ' — tus cambios siguen aquí, prueba otra vez.', 8000);
   }
 }
