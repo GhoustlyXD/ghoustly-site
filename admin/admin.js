@@ -474,9 +474,13 @@ async function addVideo(file) {
   if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast('Tu navegador no puede convertir vídeos. Prueba con Chrome en el ordenador.'); return null; }
   processing++; renderTop();
   const srcUrl = URL.createObjectURL(file);
+  const cleanup = [];
   try {
     const v = document.createElement('video');
     v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = srcUrl;
+    v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;';
+    document.body.append(v);
+    cleanup.push(() => v.remove());
     await new Promise((ok, bad) => { v.onloadeddata = ok; v.onerror = () => bad(new Error('formato de vídeo no compatible')); });
     const sc = Math.min(1, 1280 / v.videoWidth, 720 / v.videoHeight);
     const w = Math.round(v.videoWidth * sc / 2) * 2, hh = Math.round(v.videoHeight * sc / 2) * 2;
@@ -488,33 +492,45 @@ async function addVideo(file) {
     th.getContext('2d').drawImage(c, 0, 0, th.width, th.height);
     const thumb = await toBlob(th, 0.8);
     const lq = canvas(24, Math.max(1, Math.round(24 * hh / w))); lq.getContext('2d').drawImage(c, 0, 0, lq.width, lq.height);
-    // re-encode (no audio) in real time
-    const types = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
-    const mime = types.find((t) => MediaRecorder.isTypeSupported(t));
-    if (!mime) throw new Error('el navegador no puede grabar vídeo');
-    const rec = new MediaRecorder(c.captureStream(30), { mimeType: mime, videoBitsPerSecond: 1500000 });
-    const chunks = [];
-    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-    const stopped = new Promise((r) => (rec.onstop = r));
-    const limit = Math.min(isFinite(v.duration) ? v.duration : VIDEO_MAX_SECONDS, VIDEO_MAX_SECONDS);
-    v.currentTime = 0;
-    await v.play();
-    rec.start(250);
-    await new Promise((done) => {
-      const frame = () => {
-        ctx.drawImage(v, 0, 0, w, hh);
-        const pct = Math.min(99, Math.round((v.currentTime / limit) * 100));
-        setBusyText(`Procesando vídeo… ${pct}%`);
-        if (v.ended || v.currentTime >= limit) return done();
-        if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(frame); else requestAnimationFrame(frame);
+    let blob, type, limit;
+    const keepAsIs = file.size <= 8 * 1024 * 1024 && /^video\/(mp4|webm)$/.test(file.type) && isFinite(v.duration) && v.duration <= VIDEO_MAX_SECONDS + 0.5;
+    if (keepAsIs) {
+      blob = file; type = file.type; limit = v.duration;
+    } else {
+      // re-encode (no audio), in real time
+      const types = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+      const mime = types.find((t) => MediaRecorder.isTypeSupported(t));
+      if (!mime) throw new Error('el navegador no puede grabar vídeo');
+      const rec = new MediaRecorder(c.captureStream(30), { mimeType: mime, videoBitsPerSecond: 1500000 });
+      const chunks = [];
+      rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      const stopped = new Promise((r) => (rec.onstop = r));
+      limit = Math.min(isFinite(v.duration) ? v.duration : VIDEO_MAX_SECONDS, VIDEO_MAX_SECONDS);
+      v.currentTime = 0;
+      await v.play();
+      rec.start(250);
+      // if you switch tabs, pause both and carry on when you come back (instead of losing frames)
+      const onVis = () => {
+        if (document.hidden) { v.pause(); if (rec.state === 'recording') rec.pause(); }
+        else { if (rec.state === 'paused') rec.resume(); v.play().catch(() => {}); }
       };
-      v.onended = () => done();
-      frame();
-    });
-    v.pause(); rec.stop(); await stopped;
-    const type = mime.split(';')[0];
-    const blob = new Blob(chunks, { type });
-    if (!blob.size) throw new Error('no se pudo grabar el vídeo');
+      document.addEventListener('visibilitychange', onVis);
+      cleanup.push(() => document.removeEventListener('visibilitychange', onVis));
+      await new Promise((done) => {
+        // copy frames at a steady 30 fps; does not depend on the browser's frame callbacks
+        const tick = setInterval(() => {
+          if (document.hidden) return;
+          ctx.drawImage(v, 0, 0, w, hh);
+          setBusyText(`Procesando vídeo… ${Math.min(99, Math.round((v.currentTime / limit) * 100))}%`);
+          if (v.ended || v.currentTime >= limit) { clearInterval(tick); done(); }
+        }, 1000 / 30);
+        v.onended = () => { clearInterval(tick); done(); };
+      });
+      v.pause(); rec.stop(); await stopped;
+      type = mime.split(';')[0];
+      blob = new Blob(chunks, { type });
+      if (!blob.size) throw new Error('no se pudo grabar el vídeo');
+    }
     const key = uid();
     const ext = 'part';
     const parts = [];
@@ -534,6 +550,7 @@ async function addVideo(file) {
     toast('No se pudo procesar el vídeo: ' + (e?.message || 'error desconocido'), 7000);
     return null;
   } finally {
+    cleanup.forEach((f) => f());
     URL.revokeObjectURL(srcUrl);
     processing--; setBusyText(''); renderTop();
   }
