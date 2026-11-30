@@ -4,7 +4,7 @@
     "role": "3D Artist",
     "tagline": "Weapons, Characters & Buildings. Game-ready low & mid-poly assets.",
     "credentials": "M3 Certified (RSC) · Advanced Modeller (RoDevs) · Notable Developer",
-    "slotsFilled": 3,
+    "slotsFilled": 1,
     "slotsTotal": 5,
     "discordUrl": "https://discord.gg/hXsZU82pxU",
     "twitterUrl": "https://x.com/Ghoustly3D",
@@ -1282,6 +1282,41 @@
         "monster",
         "humanoid"
       ],
+      "isNew": true
+    },
+    {
+      "id": "pmx32z75e7zvfs",
+      "slug": "jojos-steel-balls",
+      "title": "Jojos Steel Balls",
+      "category": "weapon",
+      "section": "more",
+      "featured": false,
+      "watermark": true,
+      "year": "2026",
+      "madeFor": "",
+      "tris": "1K",
+      "textures": "512 PBR",
+      "description": "",
+      "createdAt": "2026-11-30T09:43:47.186Z",
+      "images": [
+        {
+          "src": "images/pmx32z75e7zvfs/mx32zqokazzku.webp",
+          "thumb": "images/pmx32z75e7zvfs/mx32zqokazzku-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRt4CAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg8AAAANAFAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglsAJ0ygxgdiSR4Hsse1jceHLwff2VrEwOdvA7T14AA/vS2mOC8R8HzNB9p+f+4lF7SUP1A/8LAAkpP+9gUqiZ7H+uNn7tk0KQTKAa7Ks/heemXeKe7mZFustiV9mBYO+kIcRsHyeHePa9ULDMuz8UPJmASQcY/08W9sv1PmAMtSNBnxPLyTQxLFmWx09qSQm0a+GYVs7iaaWJgvOsMlxPgZL9OnrfVl0e3PLUdmnGejWaF/MzbhOVZ9z70+JAcrQkr/4qUBVukxE/ptwykMOao1nvoQfwAAA==",
+          "wm": true,
+          "orig": "originals/pmx32z75e7zvfs/mx32zqokazzku.webp"
+        }
+      ],
+      "wireframes": [
+        {
+          "src": "images/pmx32z75e7zvfs/mx332ds60vty5.webp",
+          "thumb": "images/pmx32z75e7zvfs/mx332ds60vty5-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRsYCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg2AAAAFAFAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglpAAbNZvr8zDxAHOJ6XiU+ApdowWYfPMIgAAD+76wmTPLC80CN8+kaP+F2gJyLUM40iB0GrCcET6RMaklfp2I+KpzzRlYxzu/H3Yl1Am4o2TrQ3Lj01J6FLyo8IXo++nxbsm9XdJQL91elM9FOHjN0wGnGc+xO0bseXy7wzmXNzK4OSFP0/IunXIXXctX7QyZ0Qx42h5/PGzPGXl9a9K//g7qZ971azY7WS6yT6vKvBpNWBola/xdLy7utrgAAAA==",
+          "wm": true,
+          "orig": "originals/pmx32z75e7zvfs/mx332ds60vty5.webp"
+        }
+      ],
+      "tags": [],
       "isNew": true
     },
     {
