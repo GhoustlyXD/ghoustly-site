@@ -200,7 +200,9 @@ export function homeBody(content, base) {
 ${slides
   .map((sl, i) => {
     const lq = sl.im.lqip ? ` style="background-image:url('${esc(sl.im.lqip)}')"` : '';
-    return `<a class="slide${i === 0 ? ' on' : ''}" href="${sl.href}"${i ? ' aria-hidden="true" tabindex="-1"' : ''}>
+    const fill = esc(asset(base, sl.im.thumb || sl.im.src));
+    return `<a class="slide${i === 0 ? ' on' : ''}" href="${sl.href}" style="--fill:url('${fill}')"${i ? ' aria-hidden="true" tabindex="-1"' : ''}>
+<span class="slide-fill" aria-hidden="true"></span>
 <img src="${esc(asset(base, sl.im.src))}" alt="${esc(sl.alt)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1920" height="1080"${lq}>
 ${sl.work ? `<div class="cap"><div><div class="mono up">Featured · ${esc(catOf(content, sl.work.category).single)}</div><div class="cap-t">${esc(sl.work.title)}</div></div><span class="accent">View project →</span></div>` : ''}</a>`;
   })
