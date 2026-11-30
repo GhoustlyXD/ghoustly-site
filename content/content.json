@@ -115,7 +115,7 @@
       "tags": [
         "melee"
       ],
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "pmwjftov04il8y",
@@ -1245,7 +1245,7 @@
         "monster",
         "humanoid"
       ],
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "pmwjmibow0z7uv",
@@ -1282,7 +1282,7 @@
         "monster",
         "humanoid"
       ],
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "pmx32z75e7zvfs",
