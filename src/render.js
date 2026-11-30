@@ -42,6 +42,8 @@ function catOf(content, id) {
 
 // Projects in display order: categories in their saved order, projects in their saved order inside each.
 export function orderedProjects(content, section) {
+  // "More work" is one free list in the panel: keep exactly the order you dragged there.
+  if (section === 'more') return content.projects.filter((p) => p.section === 'more');
   const out = [];
   for (const c of content.categories) {
     for (const p of content.projects) if (p.section === section && p.category === c.id) out.push(p);
