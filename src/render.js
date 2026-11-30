@@ -143,7 +143,7 @@ function tile(content, base, p, small) {
   return `<a class="tile${small ? ' small' : ''}" href="${projectUrl(base, p)}" data-cat="${esc(p.category)}" data-images="${esc(JSON.stringify(imgs))}">
 <div class="frame">${img(base, (p.images || [])[0], p.title, 'cover')}
 ${n > 1 ? `<div class="bars" aria-hidden="true">${'<span></span>'.repeat(n)}</div>` : ''}
-${p.isNew ? '<span class="chip new mono">NEW</span>' : ''}
+${(p.wireframes || []).length || p.isNew ? `<div class="badges">${(p.wireframes || []).length ? `<span class="chip wire mono" title="Includes wireframe"><svg class="wire-ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><polygon points="32,8 54,20 54,44 32,56 10,44 10,20"/><path d="M10 20 L32 32 L54 20 M32 32 L32 56"/></g></svg>WIRE</span>` : ''}${p.isNew ? '<span class="chip new mono">NEW</span>' : ''}</div>` : ''}
 <span class="ov"><strong>${esc(p.title)}</strong>${small ? '' : `<span class="mono up">${esc(cat.single)}</span>`}</span>
 </div>
 </a>`;
@@ -265,9 +265,9 @@ ${cats.map((c) => `<button type="button" class="tab" data-filter="${esc(c.id)}" 
 ${
   more.length
     ? `<section class="sec more line">
-<div class="sec-head"><div><h2 class="h2-big">More work</h2><p class="muted">Smaller pieces and quick studies.</p></div>
-<button type="button" class="btn outline" data-more aria-expanded="false" aria-controls="more-grid">Show ${more.length} more</button></div>
-<div class="grid grid-more" id="more-grid" hidden>${more.map((p) => tile(content, base, p, true)).join('\n')}</div>
+<div class="sec-head"><div><h2 class="h2-big">More work <span class="mono muted">${more.length}</span></h2><p class="muted">Smaller pieces and quick studies.</p></div></div>
+<div class="grid grid-more collapsed" id="more-grid">${more.map((p) => tile(content, base, p, true)).join('\n')}</div>
+<div class="more-cta"><button type="button" class="btn more-btn" data-more data-label="Show all ${more.length} works" aria-expanded="false" aria-controls="more-grid"><span>Show all ${more.length} works</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 </section>`
     : ''
 }

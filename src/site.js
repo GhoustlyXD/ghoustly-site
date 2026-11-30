@@ -57,11 +57,12 @@ function initMore() {
   const b = $('[data-more]');
   if (!b) return;
   const grid = $('#more-grid');
-  const label = b.textContent;
+  const text = $('span', b);
   b.addEventListener('click', () => {
-    grid.hidden = !grid.hidden;
-    b.setAttribute('aria-expanded', String(!grid.hidden));
-    b.textContent = grid.hidden ? label : 'Hide';
+    const open = grid.classList.toggle('collapsed') === false;
+    b.setAttribute('aria-expanded', String(open));
+    text.textContent = open ? 'Show less' : b.dataset.label;
+    if (!open) grid.closest('section').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   });
 }
 
