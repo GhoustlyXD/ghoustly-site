@@ -99,53 +99,51 @@ ${url ? `<meta property="og:url" content="${esc(url)}">\n<link rel="canonical" h
 ${analytics}`;
 }
 
-function topBar(content) {
-  const s = content.site;
+function statusPill(s) {
   const sl = slots(s);
   const label = sl.open ? 'Commissions open' : 'Commissions closed';
-  const count = sl.total ? ` · ${sl.filled}/${sl.total} slots` : '';
-  return `<div class="topbar"><span class="dot${sl.open ? '' : ' off'}"></span>${label}${count}
-<a href="${esc(safeUrl(s.discordUrl))}" target="_blank" rel="noopener">${sl.open ? 'Request one →' : 'Ask on Discord →'}</a></div>`;
+  return `<span class="pill status mono"><span class="dot${sl.open ? '' : ' off'}"></span>${label}${sl.total ? ` · ${sl.filled}/${sl.total}` : ''}</span>`;
 }
 
 function themeBtn() {
   return `<button type="button" class="iconbtn" data-theme-toggle aria-label="Toggle light / dark mode"><span class="when-dark">${icon.sun}</span><span class="when-light">${icon.moon}</span></button>`;
 }
 
-function siteHeader(content, base, back) {
+function hasProof(content) {
+  return (content.clients || []).length > 0 || (content.reviews || []).length > 0;
+}
+
+function siteHeader(content, base) {
   const s = content.site;
-  return `<header class="wrap header">
-${back ? `<a class="back" href="${base}">${icon.left}All work</a>` : ''}
+  return `<header class="hdr">
 <a class="logo" href="${base}">${nameHtml(s.name)}</a>
-<div class="header-links">
-${back ? '' : `<a href="${esc(safeUrl(s.twitterUrl))}" target="_blank" rel="noopener">X / Twitter</a>
-<a href="${esc(safeUrl(s.artstationUrl))}" target="_blank" rel="noopener">ArtStation</a>`}
-${themeBtn()}
-</div>
+<nav class="hdr-nav" aria-label="Sections"><a href="${base}#work">Work</a>${(content.wip || []).length ? `<a href="${base}#wip">WIP</a>` : ''}${hasProof(content) ? `<a href="${base}#reviews">Reviews</a>` : ''}</nav>
+<div class="hdr-right">${themeBtn()}<a class="btn primary pill-btn" href="${esc(safeUrl(s.discordUrl))}" target="_blank" rel="noopener">Request a commission</a></div>
 </header>`;
 }
 
 function siteFooter(content) {
   const s = content.site;
-  return `<footer class="wrap footer" id="contact">
+  return `<footer class="sec footer" id="contact">
 <div><p class="muted">${esc(s.contactText)}</p>
 <a class="talk" href="${esc(safeUrl(s.discordUrl))}" target="_blank" rel="noopener">Let’s talk <span class="accent">→</span></a></div>
 <div class="footer-links mono"><a href="${esc(safeUrl(s.twitterUrl))}" target="_blank" rel="noopener">X / Twitter</a><a href="${esc(safeUrl(s.artstationUrl))}" target="_blank" rel="noopener">ArtStation</a></div>
 </footer>
-<div class="wrap legal mono muted"><span>© ${new Date().getFullYear()} ${esc(s.name)}</span><span data-clock="${esc(s.timezone || 'UTC')}">--:--</span><span>local time (${esc(s.timezoneLabel || '')})</span></div>
+<div class="sec legal mono muted"><span>© ${new Date().getFullYear()} ${esc(s.name)}</span><span data-clock="${esc(s.timezone || 'UTC')}">--:--</span><span>local time (${esc(s.timezoneLabel || '')})</span></div>
 <div class="mbar"><span class="mono">${slots(s).total ? `${slots(s).filled}/${slots(s).total} slots` : ''}</span><a class="btn primary" href="${esc(safeUrl(s.discordUrl))}" target="_blank" rel="noopener">Request a commission</a></div>`;
 }
 
+// A work in the dense 16:9 grid: image only, title and category on hover (always shown on touch screens).
 function tile(content, base, p, small) {
   const imgs = (p.images || []).map((im) => asset(base, im.thumb || im.src));
   const cat = catOf(content, p.category);
   const n = imgs.length;
-  return `<a class="tile${small ? ' small' : ''}" href="${projectUrl(base, p)}" data-cat="${esc(p.category)}" data-created="${esc(p.createdAt || '')}" data-images="${esc(JSON.stringify(imgs))}">
+  return `<a class="tile${small ? ' small' : ''}" href="${projectUrl(base, p)}" data-cat="${esc(p.category)}" data-images="${esc(JSON.stringify(imgs))}">
 <div class="frame">${img(base, (p.images || [])[0], p.title, 'cover')}
-${n > 1 ? `<div class="bars" aria-hidden="true">${'<span></span>'.repeat(n)}</div><span class="chip count mono"><span data-i>1</span> / ${n}</span>` : ''}
+${n > 1 ? `<div class="bars" aria-hidden="true">${'<span></span>'.repeat(n)}</div>` : ''}
 ${p.isNew ? '<span class="chip new mono">NEW</span>' : ''}
+<span class="ov"><strong>${esc(p.title)}</strong>${small ? '' : `<span class="mono up">${esc(cat.single)}</span>`}</span>
 </div>
-<div class="tile-cap"><span class="t">${esc(p.title)}</span>${small ? '' : `<span class="mono muted up">${esc(cat.single)}</span>`}</div>
 </a>`;
 }
 
@@ -190,20 +188,25 @@ export function homeBody(content, base) {
   for (const p of main) counts[p.category] = (counts[p.category] || 0) + 1;
   const cats = content.categories.filter((c) => counts[c.id]);
 
-  const featuredHtml = featured.length
-    ? `<section class="wrap featured" aria-label="Featured work" data-featured>
+  // Hero carousel: the share banner first, then the works marked as featured.
+  const banner = (s.shareImage || [])[0];
+  const slides = [
+    ...(banner ? [{ href: '#work', im: banner, alt: `${s.name} — ${s.role || '3D Artist'}`, work: null }] : []),
+    ...featured.map((p) => ({ href: projectUrl(base, p), im: p.images[0], alt: p.title, work: p })),
+  ];
+  const heroHtml = slides.length
+    ? `<section class="hero-car" aria-label="Banner and featured work" data-featured>
 <div class="feat-stage">
-${featured
-  .map((p, i) => {
-    const im = p.images[0];
-    const lq = im.lqip ? ` style="background-image:url('${esc(im.lqip)}')"` : '';
-    return `<a class="slide${i === 0 ? ' on' : ''}" href="${projectUrl(base, p)}"${i ? ' aria-hidden="true" tabindex="-1"' : ''}>
-<img src="${esc(asset(base, im.src))}" alt="${esc(p.title)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1920" height="1080"${lq}>
-<div class="cap"><div><div class="mono muted up">${esc(catOf(content, p.category).single)}</div><div class="cap-t">${esc(p.title)}</div></div><span class="accent">View project →</span></div></a>`;
+${slides
+  .map((sl, i) => {
+    const lq = sl.im.lqip ? ` style="background-image:url('${esc(sl.im.lqip)}')"` : '';
+    return `<a class="slide${i === 0 ? ' on' : ''}" href="${sl.href}"${i ? ' aria-hidden="true" tabindex="-1"' : ''}>
+<img src="${esc(asset(base, sl.im.src))}" alt="${esc(sl.alt)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1920" height="1080"${lq}>
+${sl.work ? `<div class="cap"><div><div class="mono up">Featured · ${esc(catOf(content, sl.work.category).single)}</div><div class="cap-t">${esc(sl.work.title)}</div></div><span class="accent">View project →</span></div>` : ''}</a>`;
   })
   .join('\n')}
 </div>
-${featured.length > 1 ? `<div class="dots">${featured.map((p, i) => `<button type="button" aria-label="Show featured ${i + 1}" aria-pressed="${i === 0}"><span></span></button>`).join('')}</div>` : ''}
+${slides.length > 1 ? `<div class="dots">${slides.map((sl, i) => `<button type="button" aria-label="${i === 0 && !sl.work ? 'Show banner' : 'Show ' + esc(sl.alt)}" aria-pressed="${i === 0}"><span></span></button>`).join('')}</div>` : ''}
 </section>`
     : '';
 
@@ -211,7 +214,7 @@ ${featured.length > 1 ? `<div class="dots">${featured.map((p, i) => `<button typ
   const clients = (content.clients || []).map((c) => (typeof c === 'string' ? { name: c } : c)).filter((c) => c && (c.name || c.icon));
   const proofHtml =
     clients.length || reviews.length
-      ? `<section class="wrap proof line">
+      ? `<section class="sec proof line" id="reviews">
 ${clients.length ? `<div class="clients"><span class="mono muted up">Worked with</span>${clients.map((c) => clientHtml(base, c)).join('')}</div>` : ''}
 ${
   reviews.length
@@ -227,38 +230,40 @@ ${
 
   const wip = content.wip || [];
   const wipHtml = wip.length
-    ? `<section class="wrap wip line">
-<div class="sec-head"><h2 class="up small-h">${esc(s.wipHeading || 'Working right now on')}</h2><span class="mono muted">WIP</span></div>
+    ? `<section class="sec wip" id="wip">
+<div class="sec-head"><h2 class="h2">${esc(s.wipHeading || 'Working right now on')}</h2><span class="mono muted">WIP</span></div>
 <div class="wip-grid">${wip.map((im, i) => (im.type === 'video' && im.video?.parts?.length
       ? `<button type="button" class="wip-item is-video" data-video="${esc(JSON.stringify(im.video.parts.map((x) => asset(base, x))))}" data-video-type="${esc(im.video.mime || 'video/mp4')}" aria-label="Play WIP video ${i + 1}">${img(base, im, 'Work in progress video', 'cover')}<span class="play" aria-hidden="true">▶</span></button>`
       : `<button type="button" class="wip-item" data-zoom-src="${esc(asset(base, im.src))}" aria-label="Open WIP image ${i + 1}">${img(base, im, 'Work in progress', 'cover')}</button>`)).join('')}</div>
 </section>`
     : '';
 
-  return `${topBar(content)}
-${siteHeader(content, base, false)}
+  return `${siteHeader(content, base)}
 <main>
-<section class="wrap hero">
-<span class="mono up accent eyebrow">${esc(s.role || '3D Artist')}</span>
-<h1 class="hero-name">${nameHtml(s.name)}</h1>
-<p class="tagline muted">${esc(s.tagline)}</p>
+${heroHtml}
+<section class="sec profile">
+<div class="prof-text">
+<h1 class="prof-name">${nameHtml(s.name)}</h1>
+<p class="muted prof-sub">${esc(s.role || '3D Artist')} · ${esc(s.tagline)}</p>
 ${s.credentials ? `<p class="creds mono muted">${esc(s.credentials)}</p>` : ''}
-<div class="cta"><a class="btn primary" href="${esc(safeUrl(s.discordUrl))}" target="_blank" rel="noopener">Request a commission</a><a class="btn ghost" href="#work">View work</a></div>
+</div>
+<div class="pills">${statusPill(s)}<a class="pill" href="${esc(safeUrl(s.twitterUrl))}" target="_blank" rel="noopener">X / Twitter</a><a class="pill" href="${esc(safeUrl(s.artstationUrl))}" target="_blank" rel="noopener">ArtStation</a></div>
 </section>
-${featuredHtml}
 ${wipHtml}
-<section class="wrap work line" id="work">
-<div class="sec-head"><h2>Selected work</h2><span class="mono muted"><span data-count>${main.length}</span> projects</span></div>
-${cats.length > 1 ? `<div class="chips" role="group" aria-label="Filter by category">
-<button type="button" class="chipbtn" data-filter="" aria-pressed="true">All <span class="mono">${main.length}</span></button>
-${cats.map((c) => `<button type="button" class="chipbtn" data-filter="${esc(c.id)}" aria-pressed="false">${esc(c.label)} <span class="mono">${counts[c.id]}</span></button>`).join('\n')}
-</div>` : ''}
+<div class="sec tabs-row">
+${cats.length > 1 ? `<div class="tabs" role="group" aria-label="Filter by category">
+<button type="button" class="tab" data-filter="" aria-pressed="true">All <span class="mono">${main.length}</span></button>
+${cats.map((c) => `<button type="button" class="tab" data-filter="${esc(c.id)}" aria-pressed="false">${esc(c.label)} <span class="mono">${counts[c.id]}</span></button>`).join('\n')}
+</div>` : '<div></div>'}
+<span class="mono muted tabs-count"><span data-count>${main.length}</span> projects</span>
+</div>
+<section class="sec work" id="work">
 <div class="grid">${main.map((p) => tile(content, base, p, false)).join('\n')}</div>
 </section>
 ${
   more.length
-    ? `<section class="wrap more line">
-<div class="sec-head"><div><h2>More work</h2><p class="muted">Smaller pieces and quick studies.</p></div>
+    ? `<section class="sec more line">
+<div class="sec-head"><div><h2 class="h2-big">More work</h2><p class="muted">Smaller pieces and quick studies.</p></div>
 <button type="button" class="btn outline" data-more aria-expanded="false" aria-controls="more-grid">Show ${more.length} more</button></div>
 <div class="grid grid-more" id="more-grid" hidden>${more.map((p) => tile(content, base, p, true)).join('\n')}</div>
 </section>`
@@ -301,44 +306,41 @@ export function projectBody(content, base, p) {
   const images = p.images || [];
   const wires = p.wireframes || [];
   const specs = [p.madeFor ? `Made for ${p.madeFor}` : '', p.tris ? `${p.tris} tris` : '', p.textures || ''].filter(Boolean);
-  const related = relatedProjects(content, p);
+  // about 3 recommendations per image so the column runs alongside the images (4 in a 2x2 grid on phones)
+  const related = relatedProjects(content, p, Math.min(12, Math.max(4, images.length * 3)));
   const relatedTitle = related.length && related.every((x) => x.category === p.category) ? `More ${cat.label}` : 'Similar work';
   const tags = (p.tags || []).filter(Boolean);
-  const gallery = (list, mode) =>
-    JSON.stringify(list.map((im) => ({ src: asset(base, im.src), lqip: im.lqip || '' })));
+  const set = (list) => JSON.stringify(list.map((im) => ({ src: asset(base, im.src), lqip: im.lqip || '' })));
+  const shot = (im, i, kind) => `<img class="shot" src="${esc(asset(base, im.src))}" alt="${esc(p.title)} — ${kind} ${i + 1}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1920" height="1080"${im.lqip ? ` style="background-image:url('${esc(im.lqip)}')"` : ''}>`;
 
-  return `${siteHeader(content, base, true)}
-<main class="wrap project">
-<section class="p-head line">
-<div class="p-title-wrap">
-<span class="mono up accent">${esc(cat.single)}${p.year ? ` · ${esc(p.year)}` : ''}</span>
-<h1 class="p-title">${esc(p.title)}</h1>
-${specs.length || tags.length ? `<div class="specs mono">${specs.map((x) => `<span>${esc(x)}</span>`).join('')}${tags.map((t) => `<span class="tag">#${esc(t)}</span>`).join('')}</div>` : ''}
-</div>
-<div class="p-side">
-${p.description ? `<p class="muted">${esc(p.description)}</p>` : ''}
-<button type="button" class="btn outline small-btn" data-copy-link>${icon.link}<span>Copy link</span></button>
-</div>
-</section>
-
-<div class="gallery" data-gallery data-render='${esc(gallery(images))}' data-wire='${esc(gallery(wires))}'>
+  return `${siteHeader(content, base)}
+<div class="proj" data-project>
+<main class="proj-main">
+<div class="proj-bar">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="${base}#work">← All work</a><span aria-hidden="true">/</span><a href="${base}#work">${esc(cat.label)}</a><span aria-hidden="true">/</span><span class="cur">${esc(p.title)}</span></nav>
 ${wires.length ? `<div class="modes" role="group" aria-label="View mode"><button type="button" data-mode="render" aria-pressed="true">Render · ${images.length}</button><button type="button" data-mode="wire" aria-pressed="false">Wireframe · ${wires.length}</button></div>` : ''}
-<div class="stage">
-${images[0] ? `<img data-stage src="${esc(asset(base, images[0].src))}" alt="${esc(p.title)}" fetchpriority="high" width="1920" height="1080"${images[0].lqip ? ` style="background-image:url('${esc(images[0].lqip)}')"` : ''}>` : '<div class="ph"></div>'}
-${images.length > 1 ? `<button type="button" class="iconbtn nav prev" data-prev aria-label="Previous image">${icon.left}</button><button type="button" class="iconbtn nav next" data-next aria-label="Next image">${icon.right}</button>` : ''}
-<span class="chip mono counter" data-counter>1 / ${images.length}</span>
-<button type="button" class="iconbtn expand" data-expand aria-label="View full screen">${icon.expand}</button>
 </div>
-<div class="thumbs" data-thumbs></div>
+<div class="shots" data-shots data-render='${esc(set(images))}' data-wire='${esc(set(wires))}'>
+${images.length ? images.map((im, i) => shot(im, i, 'render')).join('\n') : '<div class="ph shot"></div>'}
 </div>
-
+<p class="mono muted shots-hint">Click any image to zoom</p>
+</main>
+<aside class="proj-side">
+<div>
+<span class="mono up accent">${esc(cat.single)}${p.year ? ` · ${esc(p.year)}` : ''}</span>
+<h1 class="proj-title">${esc(p.title)}</h1>
+${p.description ? `<p class="muted proj-desc">${esc(p.description)}</p>` : ''}
+</div>
+${specs.length || tags.length ? `<div class="pills">${specs.map((x) => `<span class="pill mono">${esc(x)}</span>`).join('')}${tags.map((t) => `<span class="pill mono accent">#${esc(t)}</span>`).join('')}</div>` : ''}
+<div class="proj-actions"><a class="btn primary pill-btn grow" href="${esc(safeUrl(content.site.discordUrl))}" target="_blank" rel="noopener">Request similar</a><button type="button" class="pill" data-copy-link>${icon.link}<span>Copy link</span></button></div>
 ${
   related.length
-    ? `<section class="related line"><div class="sec-head"><h2>${esc(relatedTitle)}</h2><a class="mono muted" href="${base}#work">All work →</a></div>
-<div class="grid">${related.map((x) => tile(content, base, x, false)).join('\n')}</div></section>`
+    ? `<section class="sim-wrap"><div class="sec-head"><h2 class="h2">${esc(relatedTitle)}</h2></div>
+<div class="sims">${related.map((x) => `<a class="sim" href="${projectUrl(base, x)}">${img(base, (x.images || [])[0], x.title, 'cover')}<span class="sim-cap"><span>${esc(x.title)}</span><span class="mono muted up">${esc(catOf(content, x.category).single)}</span></span></a>`).join('\n')}</div></section>`
     : ''
 }
-</main>
+</aside>
+</div>
 ${siteFooter(content)}
 ${zoomDialog()}`;
 }

@@ -255,60 +255,31 @@ function initWipVideos() {
   items.forEach((b) => io.observe(b));
 }
 
-function initGallery() {
-  const g = $('[data-gallery]');
-  if (!g) return;
-  const sets = { render: JSON.parse(g.dataset.render || '[]'), wire: JSON.parse(g.dataset.wire || '[]') };
-  const stage = $('[data-stage]', g);
-  const counter = $('[data-counter]', g);
-  const thumbs = $('[data-thumbs]', g);
-  let mode = 'render';
-  let i = 0;
-  if (!stage) return;
-  const list = () => sets[mode];
-  const show = () => {
-    const im = list()[i];
-    stage.style.backgroundImage = im.lqip ? `url('${im.lqip}')` : '';
-    stage.src = im.src;
-    counter.textContent = `${i + 1} / ${list().length}`;
-    $$('button', thumbs).forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-    const nav = list().length > 1;
-    $$('[data-prev],[data-next]', g).forEach((b) => (b.hidden = !nav));
-  };
-  const buildThumbs = () => {
-    thumbs.innerHTML = '';
-    if (list().length < 2) return;
-    list().forEach((im, k) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', `Image ${k + 1}`);
-      const t = document.createElement('img');
-      t.src = im.src; t.alt = ''; t.loading = 'lazy';
-      b.append(t);
-      b.addEventListener('click', () => { i = k; show(); });
-      thumbs.append(b);
-    });
-  };
-  const step = (d) => { i = (i + d + list().length) % list().length; show(); };
-  $('[data-prev]', g)?.addEventListener('click', () => step(-1));
-  $('[data-next]', g)?.addEventListener('click', () => step(1));
-  $$('[data-mode]', g).forEach((b) =>
+// Project page: every image stacked at full size; Render / Wireframe swaps the stack; click an image to zoom.
+function initProject() {
+  const box = $('[data-shots]');
+  if (!box) return;
+  const sets = { render: JSON.parse(box.dataset.render || '[]'), wire: JSON.parse(box.dataset.wire || '[]') };
+  const title = ($('.proj-title') || {}).textContent || document.title;
+  box.addEventListener('click', (e) => { const im = e.target.closest('img.shot'); if (im) openZoom(im.currentSrc || im.src, im.alt); });
+  $$('[data-mode]').forEach((b) =>
     b.addEventListener('click', () => {
-      mode = b.dataset.mode; i = 0;
-      $$('[data-mode]', g).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      buildThumbs(); show();
+      const mode = b.dataset.mode;
+      $$('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      box.replaceChildren(...sets[mode].map((im, i) => {
+        const el = document.createElement('img');
+        el.className = 'shot';
+        el.src = im.src; el.alt = `${title} — ${mode === 'wire' ? 'wireframe' : 'render'} ${i + 1}`;
+        el.width = 1920; el.height = 1080; el.decoding = 'async';
+        if (im.lqip) { el.style.backgroundImage = `url('${im.lqip}')`; el.addEventListener('load', () => (el.style.backgroundImage = ''), { once: true }); }
+        return el;
+      }));
+      // back to the first image if we were further down (the other set may be shorter)
+      const bar = $('.proj-bar');
+      const top = box.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0);
+      if (scrollY > top) scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
     })
   );
-  const zoom = () => openZoom(list()[i].src, document.title);
-  stage.addEventListener('click', zoom);
-  $('[data-expand]', g).addEventListener('click', zoom);
-  document.addEventListener('keydown', (e) => {
-    if ($('dialog.zoom[open]') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
-    if (e.key === 'ArrowLeft') step(-1);
-    if (e.key === 'ArrowRight') step(1);
-  });
-  swipe($('.stage', g), step);
-  buildThumbs(); show();
 }
 
 function initCopyLink() {
@@ -330,7 +301,7 @@ function initCopyLink() {
 
 function init() {
   initTheme(); initClock(); initImages(); initFilters(); initMore();
-  initTileCycle(); initFeatured(); initReviews(); initZoom(); initWipVideos(); initGallery(); initCopyLink();
+  initTileCycle(); initFeatured(); initReviews(); initZoom(); initWipVideos(); initProject(); initCopyLink();
 }
 
 // Admin preview: ?preview=1 re-renders the page from the unsaved draft kept by the admin panel.
