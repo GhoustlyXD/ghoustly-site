@@ -979,7 +979,10 @@
         }
       ],
       "wireframes": [],
-      "tags": [],
+      "tags": [
+        "cloth",
+        "clothing"
+      ],
       "isNew": true
     },
     {
@@ -1243,6 +1246,37 @@
         "cloth",
         "accessory"
       ]
+    },
+    {
+      "id": "pmx76l2tdbwinx",
+      "slug": "tentacle-head",
+      "title": "Tentacle Head",
+      "category": "ugc",
+      "section": "more",
+      "featured": false,
+      "watermark": true,
+      "year": "2026",
+      "madeFor": "",
+      "tris": "",
+      "textures": "",
+      "description": "",
+      "createdAt": "2026-12-03T06:35:51.553Z",
+      "images": [
+        {
+          "src": "images/pmx76l2tdbwinx/mx76l5jm99izr.webp",
+          "thumb": "images/pmx76l2tdbwinx/mx76l5jm99izr-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRpYCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggqAAAAHAEAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglAFp07gW60329wVMUIkQniK6CAAP73dNYDs1xMVXUnm6FLrQBNUAYf6DfYUhtWILutaUlWwICkbAcP75w5qEiGCHmdFGVTO7qy8yfjtgGxb9GT1EslnV/vWJvoyDuQjJAiRVClWOi/1auj1fHK4q18NdVBLt1+ipBjQgwiu2/ULMhf4flQ5goyf67u6iqAAA==",
+          "wm": true,
+          "orig": "originals/pmx76l2tdbwinx/mx76l5jm99izr.webp"
+        }
+      ],
+      "wireframes": [],
+      "tags": [
+        "humanoid",
+        "monster",
+        "cloth"
+      ],
+      "isNew": true
     },
     {
       "id": "pmwjmoyis4jb1v",
