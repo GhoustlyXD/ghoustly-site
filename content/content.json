@@ -1031,6 +1031,37 @@
       "isNew": true
     },
     {
+      "id": "pmxevlggk9guwk",
+      "slug": "keiki-hinode",
+      "title": "Keiki Hinode",
+      "category": "ugc",
+      "section": "main",
+      "featured": false,
+      "watermark": true,
+      "year": "2026",
+      "madeFor": "",
+      "tris": "",
+      "textures": "",
+      "description": "",
+      "createdAt": "2026-12-08T15:50:22.868Z",
+      "images": [
+        {
+          "src": "images/pmxevlggk9guwk/mxevm1qghertz.webp",
+          "thumb": "images/pmxevlggk9guwk/mxevm1qghertz-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRqwCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggvgAAAHAEAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglnAARADxd/QAwG/TXt/5FyronAAP73eCx/PR7E41HYftkF3vPu8pHHtuwWZ4mCfXhkfH5h8RP+SdAKfmfwTNYDsqgxS/mv8ZlEwTo4+BMu4Lu4ajV5PuBtNWbdu3gThwNjrlD6pUrnzu//65kJsSv/v74RvMyD4vDQMr+pdou+mNp0Ib53r2hHn8O7ctJBxT8G1LmXeurnO2M4p/+5L8ctxqn6AAA=",
+          "wm": true,
+          "orig": "originals/pmxevlggk9guwk/mxevm1qghertz.webp"
+        }
+      ],
+      "wireframes": [],
+      "tags": [
+        "cloth",
+        "clothing",
+        "accessory"
+      ],
+      "isNew": true
+    },
+    {
       "id": "pmwjmdv5wdlksq",
       "slug": "crane",
       "title": "Crane",
