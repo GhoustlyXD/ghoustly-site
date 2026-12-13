@@ -663,63 +663,113 @@ function viewProof(main) {
     if (c.url) await fetchPreview(c, null);
   };
   addInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addClient(); } });
-  const reviews = h('div', { class: 'list' });
-  const addShot = async (r, files) => {
+  // Reviews: compact cards (drag to reorder, click to edit); the add button sits at the top.
+  const reviews = h('div', { class: 'rv-grid' });
+  const normReview = (r) => { r.projects = [...new Set([...(r.projects || []), ...(r.project ? [r.project] : [])])]; delete r.project; return r; };
+  const drawReviews = () => {
+    content.reviews.forEach(normReview);
+    reviews.replaceChildren(...content.reviews.map((r, i) => h('button', { type: 'button', class: 'rv-card', 'data-i': i, 'aria-label': 'Editar reseña ' + (i + 1), onclick: () => openReviewEditor(r, false, drawReviews) },
+      r.shot ? h('img', { src: imgUrl(r.shot.thumb || r.shot.src), alt: '' }) : h('span', { class: 'rv-quote' }, r.text ? '“' + r.text + '”' : 'Reseña vacía'),
+      h('span', { class: 'rv-meta' },
+        h('span', { class: 'rv-who' }, r.who || 'Sin autor'),
+        h('span', { class: 'mono muted' }, r.projects.length ? `${r.projects.length} proyecto${r.projects.length > 1 ? 's' : ''}` : 'sin proyecto')))));
+    countEl.textContent = content.reviews.length;
+    if (window.Sortable && !reviews._sortable) reviews._sortable = Sortable.create(reviews, { animation: 150, delay: 180, delayOnTouchOnly: true, draggable: '.rv-card', onEnd: () => {
+      const order = [...reviews.children].map((c) => content.reviews[+c.dataset.i]); content.reviews.splice(0, content.reviews.length, ...order); drawReviews(); renderTop();
+    } });
+  };
+  const countEl = h('span', { class: 'mono muted' });
+  const reviewsSection = () => h('section', { class: 'panel' },
+      h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('h2', {}, 'Reseñas ', countEl), h('button', { class: 'btn primary', type: 'button', onclick: addReview }, '+ Añadir reseña')),
+      h('p', { class: 'hint' }, 'Haz clic en una reseña para editarla. Arrastra para cambiar el orden (en el móvil: mantén pulsado). La nueva aparece la primera.'),
+      reviews);
+  const addReview = () => {
+    const r = { text: '', who: '', projects: [] };
+    content.reviews.unshift(r);
+    drawReviews(); renderTop();
+    openReviewEditor(r, true, drawReviews);
+  };
+  drawClients(); drawReviews();
+  main.append(
+    reviewsSection(),
+    h('section', { class: 'panel' }, h('h2', {}, 'Worked with'),
+      h('p', { class: 'hint' }, 'Pega el enlace de un juego o grupo de Roblox: el panel trae su icono y su nombre. También puedes escribir solo un nombre (un estudio, por ejemplo) y subir tú el icono. Solo datos reales. Vacío = no aparece.'),
+      h('div', { class: 'row' }, h('div', { style: { flex: '1 1 260px' } }, addInput), h('button', { class: 'btn primary', type: 'button', onclick: addClient }, 'Añadir')),
+      clients));
+}
+
+// ---------- review editor ----------
+function openReviewEditor(r, isNew, redraw) {
+  const dlg = h('dialog', { class: 'editor', 'aria-label': 'Editar reseña' });
+  const shotBox = h('div', { class: 'rv-shotbox' });
+  const fileIn = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: (e) => { addShot([...e.target.files]); e.target.value = ''; } });
+  const addShot = async (files) => {
     const f = files.find((x) => x.type.startsWith('image/'));
     if (!f) return;
     const blob = await cropImage(f, 2.5);
     if (!blob) return;
     r.shot = await storeShot(blob);
-    drawReviews(); renderTop();
+    drawShot(); renderTop();
   };
-  const drawReviews = () => {
-    reviews.replaceChildren(...content.reviews.map((r, i) => {
-      const target = { wrap: null, add: (files) => addShot(r, files) };
-      const fileIn = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: (e) => { addShot(r, [...e.target.files]); e.target.value = ''; } });
-      // linked projects (several allowed); older reviews stored a single 'project'
-      r.projects = [...new Set([...(r.projects || []), ...(r.project ? [r.project] : [])])];
-      delete r.project;
-      const projBox = h('div', { class: 'tags-ed' },
-        h('span', { class: 'lbl' }, 'Proyectos de este cliente (opcional, puedes añadir varios)'),
-        h('div', { class: 'tagrow' }, ...r.projects.map((slug) => {
-          const pr = content.projects.find((x) => x.slug === slug);
-          return h('button', { type: 'button', class: 'tagchip on', 'aria-label': 'Quitar ' + (pr ? pr.title : slug), onclick: () => { r.projects = r.projects.filter((x) => x !== slug); drawReviews(); renderTop(); } }, (pr ? pr.title : slug + ' (ya no existe)') + ' ✕');
-        })),
-        h('select', { class: 'fld', 'aria-label': 'Añadir proyecto a la reseña ' + (i + 1), onchange: (e) => {
-          if (e.target.value && !r.projects.includes(e.target.value)) r.projects.push(e.target.value);
-          drawReviews(); renderTop();
-        } },
-          h('option', { value: '' }, '+ Añadir proyecto…'),
-          ...content.projects.filter((x) => !r.projects.includes(x.slug)).map((x) => h('option', { value: x.slug }, x.title))));
-      const li = h('div', { class: 'li', 'data-i': i },
-        h('span', { class: 'grip', 'aria-hidden': 'true' }, '⠿'),
-        h('div', { class: 'grow' },
-          r.shot
-            ? h('img', { class: 'rv-shot', src: imgUrl(r.shot.thumb || r.shot.src), alt: 'Captura de la reseña ' + (i + 1) })
-            : h('p', { class: 'hint' }, 'Sin captura: se mostrará como texto.'),
-          h('div', { class: 'row' },
-            h('button', { class: 'btn small', type: 'button', onclick: () => fileIn.click() }, r.shot ? 'Cambiar captura' : 'Subir captura'),
-            h('button', { class: 'btn small', type: 'button', onclick: () => { pasteTarget = target; pasteFromClipboard(target.add); } }, 'Pegar captura'),
-            r.shot ? h('button', { class: 'btn small', type: 'button', onclick: () => { delete r.shot; drawReviews(); renderTop(); } }, 'Quitar captura') : null,
-            fileIn),
-          h('textarea', { class: 'fld', value: r.text || '', placeholder: r.shot ? 'Texto de la reseña (opcional, ayuda a Google y a lectores de pantalla)' : 'Lo que dijo el cliente (en inglés)', 'aria-label': 'Texto de la reseña ' + (i + 1), oninput: (e) => (r.text = e.target.value) }),
-          h('input', { class: 'fld', value: r.who || '', placeholder: 'Nombre · Juego o grupo', 'aria-label': 'Autor de la reseña ' + (i + 1), oninput: (e) => (r.who = e.target.value) }),
-          projBox),
-        h('button', { class: 'btn small danger', type: 'button', onclick: () => { content.reviews.splice(i, 1); drawReviews(); renderTop(); } }, 'Quitar'));
-      target.wrap = li;
-      li.addEventListener('pointerdown', () => (pasteTarget = target));
-      return li;
-    }));
-    sortList(reviews, content.reviews, drawReviews);
+  const target = { wrap: dlg, add: addShot };
+  const drawShot = () => shotBox.replaceChildren(
+    r.shot ? h('img', { src: imgUrl(r.shot.thumb || r.shot.src), alt: 'Captura de la reseña' }) : h('button', { type: 'button', class: 'drop', onclick: () => fileIn.click() }, 'Sin captura', h('br'), 'Súbela o pégala con Ctrl+V'),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn small', type: 'button', onclick: () => fileIn.click() }, r.shot ? 'Cambiar captura' : 'Subir captura'),
+      h('button', { class: 'btn small', type: 'button', onclick: () => { pasteTarget = target; pasteFromClipboard(addShot); } }, 'Pegar captura'),
+      r.shot ? h('button', { class: 'btn small', type: 'button', onclick: () => { delete r.shot; drawShot(); renderTop(); } }, 'Quitar captura') : null,
+      fileIn));
+
+  // project picker: thumbnails, search and category filter; click to select / unselect
+  let q = '', cat = '';
+  const picked = h('span', { class: 'mono muted' });
+  const grid = h('div', { class: 'pick-grid' });
+  const drawPicker = () => {
+    picked.textContent = r.projects.length ? `${r.projects.length} seleccionado${r.projects.length > 1 ? 's' : ''}` : 'ninguno seleccionado';
+    const list = content.projects
+      .filter((x) => (!cat || x.category === cat) && (!q || x.title.toLowerCase().includes(q)))
+      .sort((x, y) => (r.projects.includes(y.slug) ? 1 : 0) - (r.projects.includes(x.slug) ? 1 : 0));
+    grid.replaceChildren(...list.map((x) => {
+      const on = r.projects.includes(x.slug);
+      const cover = x.images?.[0];
+      return h('button', { type: 'button', class: 'pick' + (on ? ' on' : ''), 'aria-pressed': String(on), 'aria-label': x.title, onclick: () => {
+        r.projects = on ? r.projects.filter((s2) => s2 !== x.slug) : [...r.projects, x.slug];
+        drawPicker(); renderTop();
+      } },
+        h('span', { class: 'pick-th', style: cover ? { backgroundImage: `url("${imgUrl(cover.thumb || cover.src)}")` } : {} }, on ? h('span', { class: 'pick-ok', 'aria-hidden': 'true' }, '✓') : null),
+        h('span', { class: 'pick-t' }, x.title));
+    }), ...(list.length ? [] : [h('p', { class: 'hint' }, 'Ningún trabajo coincide.')]));
   };
-  drawClients(); drawReviews();
-  main.append(
-    h('section', { class: 'panel' }, h('h2', {}, 'Worked with'),
-      h('p', { class: 'hint' }, 'Pega el enlace de un juego o grupo de Roblox: el panel trae su icono y su nombre. También puedes escribir solo un nombre (un estudio, por ejemplo) y subir tú el icono. Solo datos reales. Vacío = no aparece.'),
-      h('div', { class: 'row' }, h('div', { style: { flex: '1 1 260px' } }, addInput), h('button', { class: 'btn primary', type: 'button', onclick: addClient }, 'Añadir')),
-      clients),
-    h('section', { class: 'panel' }, h('h2', {}, 'Reseñas'), h('p', { class: 'hint' }, 'Se muestran una a una con flechas, al final de la página. Lo mejor: una captura del mensaje del cliente (con su permiso). Al subirla o pegarla (Ctrl+V tras tocar la reseña) podrás recortarla: todas quedan del mismo tamaño. Puedes enlazar uno o varios proyectos que le hiciste.'), reviews,
-      h('button', { class: 'btn', type: 'button', onclick: () => { content.reviews.push({ text: '', who: '' }); drawReviews(); renderTop(); } }, '+ Añadir reseña')));
+  const chips = h('div', { class: 'tagrow' }, ...[['', 'Todos'], ...content.categories.map((c) => [c.id, c.label])].map(([id, label]) =>
+    h('button', { type: 'button', class: 'tagchip' + (id === cat ? ' on' : ''), onclick: (e) => { cat = id; chips.querySelectorAll('.tagchip').forEach((b) => b.classList.toggle('on', b === e.currentTarget)); drawPicker(); } }, label)));
+
+  const close = () => {
+    if (isNew && !r.shot && !(r.text || '').trim() && !(r.who || '').trim() && !r.projects.length) content.reviews.splice(content.reviews.indexOf(r), 1);
+    dlg.close(); dlg.remove(); redraw(); renderTop();
+  };
+  dlg.append(
+    h('div', { class: 'ed-head' }, h('h2', {}, isNew ? 'Nueva reseña' : 'Editar reseña'), h('button', { class: 'btn primary', type: 'button', onclick: close }, 'Listo')),
+    h('div', { class: 'ed-body' },
+      h('h3', {}, 'Captura del mensaje'),
+      shotBox,
+      h('div', { class: 'grid2' },
+        h('label', { class: 'lbl span2' }, 'Texto de la reseña (en inglés; opcional si hay captura)', h('textarea', { class: 'fld', value: r.text || '', oninput: (e) => (r.text = e.target.value) })),
+        h('label', { class: 'lbl span2' }, 'Autor', h('input', { class: 'fld', value: r.who || '', placeholder: 'Nombre · Juego o grupo', oninput: (e) => (r.who = e.target.value) }))),
+      h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('h3', {}, 'Proyectos de este cliente'), picked),
+      h('input', { class: 'fld', type: 'search', placeholder: 'Buscar trabajo…', 'aria-label': 'Buscar trabajo', oninput: (e) => { q = e.target.value.trim().toLowerCase(); drawPicker(); } }),
+      chips,
+      grid,
+      h('div', { class: 'row', style: { borderTop: '1px solid var(--line)', paddingTop: '14px' } },
+        h('button', { class: 'btn danger', type: 'button', onclick: () => {
+          if (!confirm('¿Eliminar esta reseña?')) return;
+          content.reviews.splice(content.reviews.indexOf(r), 1); dlg.close(); dlg.remove(); redraw(); renderTop();
+        } }, 'Eliminar reseña'))));
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  dlg.addEventListener('pointerdown', () => (pasteTarget = target));
+  document.body.append(dlg);
+  pasteTarget = target;
+  drawShot(); drawPicker();
+  dlg.showModal();
 }
 
 // Crop tool: a frame with a fixed shape (ratio = width / height) you can move and resize. Resolves to a WebP blob, or null if cancelled.
