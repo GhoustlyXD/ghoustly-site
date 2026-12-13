@@ -1737,6 +1737,65 @@
       ]
     },
     {
+      "id": "pmxli2yibhzzjy",
+      "slug": "tactical-bayonete",
+      "title": "Tactical Bayonete",
+      "category": "weapon",
+      "section": "more",
+      "featured": false,
+      "watermark": true,
+      "year": "2026",
+      "madeFor": "",
+      "tris": "",
+      "textures": "",
+      "description": "",
+      "createdAt": "2026-12-13T07:06:28.019Z",
+      "images": [
+        {
+          "src": "images/pmxli2yibhzzjy/mxli3diue0qz3.webp",
+          "thumb": "images/pmxli2yibhzzjy/mxli3diue0qz3-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRoYCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggmAAAAFAEAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglpAMoBi2jeekOQCCni6UxgiIAA/vd5bdQoWjDNVEuvs9xK5mglrkH0stkcpqZqqKkNYb7mTvZ7Nb9fRfcBNdRM0I5U5vGke+/txMTVZw//ywugDkmZ+fqswvatjxm14OWwS6yO3v7nB4NSta/QntgvYut/8hddkNnfb6eNwAAA",
+          "wm": true,
+          "orig": "originals/pmxli2yibhzzjy/mxli3diue0qz3.webp"
+        }
+      ],
+      "wireframes": [],
+      "tags": [
+        "melee"
+      ],
+      "isNew": true
+    },
+    {
+      "id": "pmxli22e38459y",
+      "slug": "first-aid-cabinet",
+      "title": "First Aid Cabinet",
+      "category": "building",
+      "section": "more",
+      "featured": false,
+      "watermark": true,
+      "year": "2026",
+      "madeFor": "",
+      "tris": "",
+      "textures": "",
+      "description": "",
+      "createdAt": "2026-12-13T07:05:46.395Z",
+      "images": [
+        {
+          "src": "images/pmxli22e38459y/mxli2qrxbvqad.webp",
+          "thumb": "images/pmxli22e38459y/mxli2qrxbvqad-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRrACAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggwgAAAHAEAJ0BKhgADgA+0VSjS6gkoyGwCAEAGgljAL85ixjcgI5Bu30zv3vW5uvAAP7zXumrYNKTcrIMf+ylPc0v2zxK/FJmVf5E5dqgxjLJPrzTNaLB/KtALedhIbdWM6aqTblQE9nt/+TGfyCMBJ3KCN32+iSHZ10FGagLUcQ0z3RVUQZdNOnx/7N32ylcegMjeA2RUvyQi+L2XhvrUA+xIOhzXzjqR6kWLszLNCcLNK+ch/8NNr1G3yq1jHBQzJamnQAA",
+          "wm": true,
+          "orig": "originals/pmxli22e38459y/mxli2qrxbvqad.webp"
+        }
+      ],
+      "wireframes": [],
+      "tags": [
+        "props",
+        "building"
+      ],
+      "isNew": true
+    },
+    {
       "id": "pmwjhkuzswxaeu",
       "slug": "weapon-set-digital-circus",
       "title": "Weapon Set - Digital Circus",
@@ -2250,6 +2309,22 @@
         "src": "images/reviews/mximfw5kg841y.webp",
         "thumb": "images/reviews/mximfw5kg841y-thumb.webp",
         "lqip": "data:image/webp;base64,UklGRnwCAABXRUJQVlA4WAoAAAAgAAAAGAAACQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggjgAAADAEAJ0BKhkACgA+0VSjS6gkoyGwCAEAGglpAARAbxNnFXrVGMPhvm91AAD+9HTtBENbqtFSsEmKg6f5/w+PRWt8ctOPeobHmwH2F+K30N7BnAHX4odV5uwZawDVowvOnnX4cZnbTNelyv6VT9tPmK94tNAftgZ2XCYy+e68kq5sq+D/k7TD8NyFSPpwAAA="
+      }
+    },
+    {
+      "text": "",
+      "who": "",
+      "projects": [
+        "tactical-bayonete",
+        "m1911",
+        "first-aid-cabinet",
+        "sebur-btg50",
+        "serbu-super-shorty"
+      ],
+      "shot": {
+        "src": "images/reviews/mxli1qnow8wci.webp",
+        "thumb": "images/reviews/mxli1qnow8wci-thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRnoCAABXRUJQVlA4WAoAAAAgAAAAGAAACQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggjAAAADAEAJ0BKhkACgA+0VSjS6gkoyGwCAEAGglnAAQ+7xVIR2fnxTof/rrgAAD+vJkqt/dDHpHuSPpQ21fIjkdjr487coz91CYfHjEKxqf8yAKWgkBgDRatK/5ctfnBte+3yr8Rfy484CTwdxEtKzuc+QI0AC7Qqi+Zp8KX7zdoz+qRYJQc/KY+o/mBAAAA"
       }
     }
   ]
