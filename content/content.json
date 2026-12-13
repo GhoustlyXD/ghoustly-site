@@ -2187,18 +2187,8 @@
   ],
   "reviews": [
     {
-      "text": "So far one of the best partners to work with , fast , optimised and high quality.",
-      "who": "",
-      "shot": {
-        "src": "images/reviews/mwsztsnn8kuff.webp",
-        "thumb": "images/reviews/mwsztsnn8kuff-thumb.webp",
-        "lqip": "data:image/webp;base64,UklGRnYCAABXRUJQVlA4WAoAAAAgAAAAGAAACQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggiAAAAFAEAJ0BKhkACgA+0VakS6gko6GwCAEAGglnAAPgEmAfrMNXr9uC+y9ZaAAA/t4EJoQUeF+AYeg+79NMroGfkI96Qm8OXXNUdh96K6R5/eAgcgyDLuVl+VaV2hupbTjDx9pVDRYBOESttvPLTmUB/GvH2kYeYJn0gBO7ozDsrfav/vT/1iNAAAA="
-      },
-      "projects": []
-    },
-    {
       "text": "Everything you make looks great, the model is excellent & the texture looks great. Pricing is very good too for the high quality of work provided and how fast the work is done.",
-      "who": "",
+      "who": "Jibbler",
       "shot": {
         "src": "images/reviews/mwt08mhl8rz6t.webp",
         "thumb": "images/reviews/mwt08mhl8rz6t-thumb.webp",
@@ -2211,7 +2201,7 @@
     },
     {
       "text": "Extremely fast and skilled modeller with amazing communication, highly recommended.",
-      "who": "",
+      "who": "Sencives",
       "shot": {
         "src": "images/reviews/mwt1lpk2lzxab.webp",
         "thumb": "images/reviews/mwt1lpk2lzxab-thumb.webp",
@@ -2229,7 +2219,7 @@
     },
     {
       "text": "Super Fast with good detail. Got done in less than 2 hours",
-      "who": "",
+      "who": "Zay",
       "projects": [
         "jojos-steel-balls"
       ],
@@ -2241,7 +2231,7 @@
     },
     {
       "text": "Really, really great communication. Very fast and high quality, made changes when needed and assisted me along the way. Great value too, I highly recommend.",
-      "who": "",
+      "who": ".Rei",
       "projects": [
         "cc-outfit"
       ],
@@ -2253,7 +2243,7 @@
     },
     {
       "text": "Really fast and high quality model , did perfect texture and rig for very cheap price",
-      "who": "",
+      "who": "Lestless",
       "projects": [
         "tentacle-head"
       ],
@@ -2265,7 +2255,7 @@
     },
     {
       "text": "",
-      "who": "",
+      "who": "Moon",
       "projects": [
         "keiki-hinode"
       ],
@@ -2277,7 +2267,7 @@
     },
     {
       "text": "",
-      "who": "",
+      "who": "MrLito",
       "projects": [
         "untitled"
       ],
@@ -2289,7 +2279,7 @@
     },
     {
       "text": "",
-      "who": "",
+      "who": "Boogs",
       "projects": [
         "swap-potion-head"
       ],
@@ -2301,7 +2291,7 @@
     },
     {
       "text": "",
-      "who": "",
+      "who": "Goatified",
       "projects": [
         "dragon-suit"
       ],
@@ -2313,7 +2303,7 @@
     },
     {
       "text": "",
-      "who": "",
+      "who": "Comp",
       "projects": [
         "tactical-bayonete",
         "m1911",
@@ -2326,6 +2316,16 @@
         "thumb": "images/reviews/mxli1qnow8wci-thumb.webp",
         "lqip": "data:image/webp;base64,UklGRnoCAABXRUJQVlA4WAoAAAAgAAAAGAAACQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggjAAAADAEAJ0BKhkACgA+0VSjS6gkoyGwCAEAGglnAAQ+7xVIR2fnxTof/rrgAAD+vJkqt/dDHpHuSPpQ21fIjkdjr487coz91CYfHjEKxqf8yAKWgkBgDRatK/5ctfnBte+3yr8Rfy484CTwdxEtKzuc+QI0AC7Qqi+Zp8KX7zdoz+qRYJQc/KY+o/mBAAAA"
       }
+    },
+    {
+      "text": "So far one of the best partners to work with , fast , optimised and high quality.",
+      "who": "Ozy",
+      "shot": {
+        "src": "images/reviews/mwsztsnn8kuff.webp",
+        "thumb": "images/reviews/mwsztsnn8kuff-thumb.webp",
+        "lqip": "data:image/webp;base64,UklGRnYCAABXRUJQVlA4WAoAAAAgAAAAGAAACQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggiAAAAFAEAJ0BKhkACgA+0VakS6gko6GwCAEAGglnAAPgEmAfrMNXr9uC+y9ZaAAA/t4EJoQUeF+AYeg+79NMroGfkI96Qm8OXXNUdh96K6R5/eAgcgyDLuVl+VaV2hupbTjDx9pVDRYBOESttvPLTmUB/GvH2kYeYJn0gBO7ozDsrfav/vT/1iNAAAA="
+      },
+      "projects": []
     }
   ]
 }
