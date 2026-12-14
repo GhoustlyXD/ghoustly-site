@@ -278,7 +278,7 @@
       "tags": [
         "firearm"
       ],
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "pmwjh73dr5vdu0",
@@ -407,7 +407,7 @@
       "tags": [
         "firearm"
       ],
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "pmwm2402hbfxav",
@@ -444,7 +444,7 @@
       "tags": [
         "firearm"
       ],
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "pmwjh3awnra3zh",
@@ -609,7 +609,7 @@
         "monster",
         "humanoid"
       ],
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "pmwjhcubo4q7qh",
@@ -1534,22 +1534,7 @@
           "orig": "originals/pmx3e96mib7des/mx3e9fi5rclaw.webp"
         }
       ],
-      "wireframes": [
-        {
-          "src": "images/pmx3e96mib7des/mx3ea9ngenhsd.webp",
-          "thumb": "images/pmx3e96mib7des/mx3ea9ngenhsd-thumb.webp",
-          "lqip": "data:image/webp;base64,UklGRu4CAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggAAEAALAGAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglpABPAVDNeFeQ380zMd8h+wB5IHqr9E39SRbgI5aXms5NTFZFgAP73fSCFigyfPL9s1nWF3M4XeH2foC/IH80l85G0/eGmnGnfoYxMmgwtz50B9z2x/00R3ti8DsPxw+7j+C3tZ4RKYPU2xMj/WR1/SkNH15fK+XV4qBVZ3wSnDUnaZK0HFEFRHaqd6XjQ4zdOTRC/Z0+f/dX0B5qyh9ehW1X/wwj8PvhO5V/57dpWgmd2vcD6j/z8oYDRPquERXlziqNYPMoL+BH+dm2FUVRVZG6X/5zInGlnNWwgmY//9VVcqrVYQAA=",
-          "wm": true,
-          "orig": "originals/pmx3e96mib7des/mx3ea9ngenhsd.webp"
-        },
-        {
-          "src": "images/pmx3e96mib7des/mx3eab0v4otnw.webp",
-          "thumb": "images/pmx3e96mib7des/mx3eab0v4otnw-thumb.webp",
-          "lqip": "data:image/webp;base64,UklGRsoCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg3AAAAHAFAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglpAAXaBkQWZjUA2zMcTVOPfAdEZf9wUpebjgAA/tKxsEdVaNL4BHdNgBuic5PX/WGHHsSPRnyNAQqE+AzgU8aM47b12Wf++0BK+ezWUnj4026PtD4qVhGrxYAADcO8f7WYGIzks+9MfErPyLClv+K6AnGB5P9zasv0YayKCwEtwMjHraVAMca/KOaMoTbfPzTP+Puz2hDxj8c9IKTROmVX7kv9iL3+mso28Pv9Jr4oDtlNux1Znug+exf/yF1yTdqEAAA=",
-          "wm": true,
-          "orig": "originals/pmx3e96mib7des/mx3eab0v4otnw.webp"
-        }
-      ],
+      "wireframes": [],
       "tags": [
         "cloth",
         "accessory",
@@ -1625,6 +1610,33 @@
           "orig": "originals/pmx32z75e7zvfs/mx332ds60vty5.webp"
         }
       ],
+      "tags": [],
+      "isNew": true
+    },
+    {
+      "id": "pmxmxuzmhy89yv",
+      "slug": "garand-m1",
+      "title": "Garand M1",
+      "category": "weapon",
+      "section": "more",
+      "featured": false,
+      "watermark": true,
+      "year": "2026",
+      "madeFor": "",
+      "tris": "",
+      "textures": "",
+      "description": "",
+      "createdAt": "2026-12-14T07:15:56.250Z",
+      "images": [
+        {
+          "src": "images/pmxmxuzmhy89yv/mxmxv75tj6e4j.webp",
+          "thumb": "images/pmxmxuzmhy89yv/mxmxv75tj6e4j-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRogCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggmgAAAPADAJ0BKhgADgA+0VajS6gkoyGwCAEAGglnAAPjAgw5J3aIfxEp86AA/vEjhb9TRsBKvtIOUqzE0P4yEfjcVhGfS3glvvppaVDosbRl9HFUhUaBvwCqZynB6hZDeUIxUeAH3D8WlgIGkOlrZPdmb6y+YpHYNOuytAvp5zAugtGsfGujm+ZyLpT/5V7R0qrOnzrosloCLTkAAAA=",
+          "wm": true,
+          "orig": "originals/pmxmxuzmhy89yv/mxmxv75tj6e4j.webp"
+        }
+      ],
+      "wireframes": [],
       "tags": [],
       "isNew": true
     },
