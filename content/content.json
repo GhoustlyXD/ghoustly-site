@@ -1326,6 +1326,43 @@
       ]
     },
     {
+      "id": "pmxms5pf79dp2k",
+      "slug": "shopping-cart",
+      "title": "Shopping Cart",
+      "category": "building",
+      "section": "main",
+      "featured": false,
+      "watermark": true,
+      "year": "2026",
+      "madeFor": "",
+      "tris": "",
+      "textures": "",
+      "description": "",
+      "createdAt": "2026-12-14T04:36:18.547Z",
+      "images": [
+        {
+          "src": "images/pmxms5pf79dp2k/mxms7erq44g8g.webp",
+          "thumb": "images/pmxms5pf79dp2k/mxms7erq44g8g-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRqgCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggugAAAFAEAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglmAJ0BiyzmKoOo02sE13hb34AA/vLe9J72ACuSljWRY8vevckn1mUW1Iv3wxVP2sRuS+kY4TezGj8H3dp580XXOlABqSM81wajGtzQ5ZmCv6XBrY01Tdf/8K2IkMVeWf5hMO4weJOtRymYgW4c4PtQPeA/xaz/wXbM8P2BRo+vzwX2SfcXfBi7/4XhqqG9EiafvN/mDtbVyeRtQTph2oAAAA==",
+          "wm": true,
+          "orig": "originals/pmxms5pf79dp2k/mxms7erq44g8g.webp"
+        }
+      ],
+      "wireframes": [
+        {
+          "src": "images/pmxms5pf79dp2k/mxms7hxn4lm9t.webp",
+          "thumb": "images/pmxms5pf79dp2k/mxms7hxn4lm9t-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRuICAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg9AAAALAFAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglpAAT4DnTM0/0BqIH6qjh/dER4LKvLB/TatoS6AAD+0g571Osgpj8KW5WH8r3orRwfP7y1Tl3i+qyT2dG4Ack3Tiv6tl/WxBjbAtgZmnEi2t6+I+aXfkS8xu9/ltX1mv0SedfZrOreb2OlxiMu59TmERDFXNPRfe1OWm0iRZmnBZaq2uF242828HeGRWi5tjV5+Zcc5XKL1Lh9nW/Aj5ScPkxM/10JoeoR0AUONv17/1u36Nsb+Sj79XP/Ha0kz/5er3KOQ/jFT/5Ff/5z7hS0ix/nccKZ1IjgAAA=",
+          "wm": true,
+          "orig": "originals/pmxms5pf79dp2k/mxms7hxn4lm9t.webp"
+        }
+      ],
+      "tags": [
+        "props"
+      ],
+      "isNew": true
+    },
+    {
       "id": "pmwnn55eagxcyb",
       "slug": "5-jason-maks",
       "title": "5 Jason maks",
@@ -2309,7 +2346,8 @@
         "m1911",
         "first-aid-cabinet",
         "sebur-btg50",
-        "serbu-super-shorty"
+        "serbu-super-shorty",
+        "shopping-cart"
       ],
       "shot": {
         "src": "images/reviews/mxli1qnow8wci.webp",
