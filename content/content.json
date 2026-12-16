@@ -546,6 +546,42 @@
       ]
     },
     {
+      "id": "pmxpo13iggroml",
+      "slug": "ww2-weapon-sets",
+      "title": "WW2 Weapon Sets",
+      "category": "weapon",
+      "section": "main",
+      "featured": false,
+      "watermark": true,
+      "year": "2026",
+      "madeFor": "",
+      "tris": "",
+      "textures": "",
+      "description": "",
+      "createdAt": "2026-12-16T05:04:03.592Z",
+      "images": [
+        {
+          "src": "images/pmxpo13iggroml/mxpo17ngu5y4y.webp",
+          "thumb": "images/pmxpo13iggroml/mxpo17ngu5y4y-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRpgCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggqgAAAJAEAJ0BKhgADgA+0VakS6gko6GwCAEAGglAFYQZBBNDAC38RiHRnM8FU1F0AAD+93lhqPvlVdD7D5Jt2mFpWTLhgP10hDmzVVE8tMxVad78tcx0SsmotbquaFkTTR/HDgOvrSsd/WQcGRIRgA0x288C/CrMowD2vQ9fkcDlRXYVoo6fNg27Y19s5qmo/+Lpcc73eiXYvREgehGdUGWvCX9WgSOIi2QtEAAA",
+          "wm": true,
+          "orig": "originals/pmxpo13iggroml/mxpo17ngu5y4y.webp"
+        },
+        {
+          "src": "images/pmxpo13iggroml/mxpo1abeqt0k5.webp",
+          "thumb": "images/pmxpo13iggroml/mxpo1abeqt0k5-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRogCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggmgAAAPADAJ0BKhgADgA+0VajS6gkoyGwCAEAGglnAAPiWgw5J3aIfxEp86AA/vEjhb9SZa7GZgpepFRhgC5gM/oUUJ2ycCfjAjOjLCG5/i5a3kpdhZK/YkIGdF8BDu/FU2ZTIAgAwmfpZgW1n5fsaSoWMN73fXgG3Hq28JT3TkFpREIG/jXRvfYNuXu/8q9o59PPUpyAKu0HxuAAAAA=",
+          "wm": true,
+          "orig": "originals/pmxpo13iggroml/mxpo1abeqt0k5.webp"
+        }
+      ],
+      "wireframes": [],
+      "tags": [
+        "firearm"
+      ],
+      "isNew": true
+    },
+    {
       "id": "pmwjhav7ixxvov",
       "slug": "foxy",
       "title": "Foxy",
