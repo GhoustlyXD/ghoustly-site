@@ -833,6 +833,45 @@
       ]
     },
     {
+      "id": "pmxxa51ygq7sn3",
+      "slug": "scp-uniform",
+      "title": "SCP Uniform",
+      "category": "ugc",
+      "section": "main",
+      "featured": false,
+      "watermark": true,
+      "year": "2026",
+      "madeFor": "",
+      "tris": "",
+      "textures": "",
+      "description": "",
+      "createdAt": "2026-12-21T12:57:22.984Z",
+      "images": [
+        {
+          "src": "images/pmxxa51ygq7sn3/mxxa5iuzzixjd.webp",
+          "thumb": "images/pmxxa51ygq7sn3/mxxa5iuzzixjd-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRr4CAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg0AAAADAFAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglpAAQ8/xj6gH6kbqAMtNWdfHXw/XFVwVAAAP7yr8IZxBOsXyl5AbiIbipxYI9uObVCx21xVyy7yGi0JoLPsWu/ds7Nrby+O4cYBPJ+jU7jT1tpGWQLepund8/GlK5Qnn/IYC92D9O6jo6F8CRp8//u9q0G9Mw9Bv4+XzZ/xsbdl6U7Gn5SuJvt+QU1jt/ciyjDoA9WSwRuov9X7FOsTJI/oyi68sfNyt2X8nc/X/8LweuZNMiEAAA=",
+          "wm": true,
+          "orig": "originals/pmxxa51ygq7sn3/mxxa5iuzzixjd.webp"
+        }
+      ],
+      "wireframes": [
+        {
+          "src": "images/pmxxa51ygq7sn3/mxxa7c35pibvu.webp",
+          "thumb": "images/pmxxa51ygq7sn3/mxxa7c35pibvu-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRtYCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg6AAAADAFAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglpABOIKzMuZHNKqACpCegN7I4X8Y1FChYAAP7ysx0m3ekJX+sgjzXUOJFbJPlviJrrfcr894qC/4pnx/fnEADhra0wG8LXpOzZu0IN0XANAzah6Rm0c7bIRSS2uzEje0uml37W5PZgeaPGIb5RvjMKkuGk2fj0R7NS/fQXOxYwj7lNaiVDXwgT775xCq4HET/+/2uUiW78bdYvon3H6ZQrGxnxq6rv3jP5n9OTDhXr1hWCHX++eLmssfqC2VoA0C/VbgoHpJyJsOPfAxCAAAA=",
+          "wm": true,
+          "orig": "originals/pmxxa51ygq7sn3/mxxa7c35pibvu.webp"
+        }
+      ],
+      "tags": [
+        "cloth",
+        "clothing",
+        "accessory"
+      ],
+      "isNew": true
+    },
+    {
       "id": "pmwjmb161t1r59",
       "slug": "seedeater-mask",
       "title": "SeedEater Mask",
