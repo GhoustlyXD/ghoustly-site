@@ -46,43 +46,6 @@
   ],
   "projects": [
     {
-      "id": "pmy4bww4ztipks",
-      "slug": "worm",
-      "title": "Worm",
-      "category": "character",
-      "section": "main",
-      "featured": false,
-      "watermark": true,
-      "year": "2026",
-      "madeFor": "",
-      "tris": "",
-      "textures": "",
-      "description": "",
-      "createdAt": "2026-12-26T11:21:24.659Z",
-      "images": [
-        {
-          "src": "images/pmy4bww4ztipks/my4bxae69b8h8.webp",
-          "thumb": "images/pmy4bww4ztipks/my4bxae69b8h8-thumb.webp",
-          "lqip": "data:image/webp;base64,UklGRo4CAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggoAAAAHAEAJ0BKhgADgA+0VSjS6gkoyGwCAEAGgllALsBi43wAbdeRZoIJx/czHRQAP72lo1+Gi/zR2Ib+2OY2/C52LeQ0obBygeazVqBVCV83P2jRASz6eh1PPvjWXyU8OFL+6ybPYmxXsY1F4j5ZmQZANeT5+9GYXx5OorjmmmlEdF8Xpx6TmgN25jfWAWP//IXWpjWK8RAW+KaBtHx1CJZ2AA=",
-          "wm": true,
-          "orig": "originals/pmy4bww4ztipks/my4bxae69b8h8.webp"
-        },
-        {
-          "src": "images/pmy4bww4ztipks/my4bxd7kevhm2.webp",
-          "thumb": "images/pmy4bww4ztipks/my4bxd7kevhm2-thumb.webp",
-          "lqip": "data:image/webp;base64,UklGRnYCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggiAAAAHAEAJ0BKhgADgA+0VajS6gkoyGwCAEAGglkALsBi3zcUcns+7+SQfg8nBwAAP72idNL1AHxx3w4zpd0i87jQS8lI4nCBo4i3BzOSYTcxikC9ZBeBNX0gg6R/1SkmZwxl1wouqDrSgCdjBfoQx+Vfpn18lf5wsH2mSf1CP0KDbT1COPBc6eT4AA=",
-          "wm": true,
-          "orig": "originals/pmy4bww4ztipks/my4bxd7kevhm2.webp"
-        }
-      ],
-      "wireframes": [],
-      "tags": [
-        "monster",
-        "humanoid"
-      ],
-      "isNew": true
-    },
-    {
       "id": "pmwjfq0ltxbk1b",
       "slug": "zorius-the-heavy-weapon",
       "title": "Zorius - The Heavy Weapon",
@@ -683,6 +646,43 @@
         "humanoid"
       ],
       "isNew": false
+    },
+    {
+      "id": "pmy4bww4ztipks",
+      "slug": "worm",
+      "title": "Worm",
+      "category": "character",
+      "section": "main",
+      "featured": false,
+      "watermark": true,
+      "year": "2026",
+      "madeFor": "",
+      "tris": "",
+      "textures": "",
+      "description": "",
+      "createdAt": "2026-12-26T11:21:24.659Z",
+      "images": [
+        {
+          "src": "images/pmy4bww4ztipks/my4bxae69b8h8.webp",
+          "thumb": "images/pmy4bww4ztipks/my4bxae69b8h8-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRo4CAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggoAAAAHAEAJ0BKhgADgA+0VSjS6gkoyGwCAEAGgllALsBi43wAbdeRZoIJx/czHRQAP72lo1+Gi/zR2Ib+2OY2/C52LeQ0obBygeazVqBVCV83P2jRASz6eh1PPvjWXyU8OFL+6ybPYmxXsY1F4j5ZmQZANeT5+9GYXx5OorjmmmlEdF8Xpx6TmgN25jfWAWP//IXWpjWK8RAW+KaBtHx1CJZ2AA=",
+          "wm": true,
+          "orig": "originals/pmy4bww4ztipks/my4bxae69b8h8.webp"
+        },
+        {
+          "src": "images/pmy4bww4ztipks/my4bxd7kevhm2.webp",
+          "thumb": "images/pmy4bww4ztipks/my4bxd7kevhm2-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRnYCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggiAAAAHAEAJ0BKhgADgA+0VajS6gkoyGwCAEAGglkALsBi3zcUcns+7+SQfg8nBwAAP72idNL1AHxx3w4zpd0i87jQS8lI4nCBo4i3BzOSYTcxikC9ZBeBNX0gg6R/1SkmZwxl1wouqDrSgCdjBfoQx+Vfpn18lf5wsH2mSf1CP0KDbT1COPBc6eT4AA=",
+          "wm": true,
+          "orig": "originals/pmy4bww4ztipks/my4bxd7kevhm2.webp"
+        }
+      ],
+      "wireframes": [],
+      "tags": [
+        "monster",
+        "humanoid"
+      ],
+      "isNew": true
     },
     {
       "id": "pmwjhcubo4q7qh",
