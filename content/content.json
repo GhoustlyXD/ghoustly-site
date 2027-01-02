@@ -1032,6 +1032,43 @@
       ]
     },
     {
+      "id": "pmye3mgfx3651b",
+      "slug": "anime-vest",
+      "title": "Anime Vest",
+      "category": "ugc",
+      "section": "main",
+      "featured": false,
+      "watermark": true,
+      "year": "2027",
+      "madeFor": "",
+      "tris": "",
+      "textures": "",
+      "description": "",
+      "createdAt": "2027-01-02T07:27:02.589Z",
+      "images": [
+        {
+          "src": "images/pmye3mgfx3651b/mye3n0o2e5xqj.webp",
+          "thumb": "images/pmye3mgfx3651b/mye3n0o2e5xqj-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRsgCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg2gAAALAEAJ0BKhgADgA+0VSjS6gkoyGwCAEAGgljAARBXxcfPooNTqbF3pDNLTiy5gAA/vd66rEuxl55I38f+V7lK0WnnDzY//Nuh0y+ZIPzFqW867F5cmm/s0qdczkN/NkTI9qzV8T0yQGNYYgTjkuZd6PYNaTiI34SlxspAx/Et/4TJ6b2Y0hCYoB/5K88v7KdqWf94TAAvewHRZsj736uxbMuzNmKlyFQQvbj7c2Ng//Ku3nr2f9OsVQ6slrgJy9w/xzZI9iGJyO764v/xh68G3TNbjXkfarKaAAA",
+          "wm": true,
+          "orig": "originals/pmye3mgfx3651b/mye3n0o2e5xqj.webp"
+        },
+        {
+          "src": "images/pmye3mgfx3651b/mye3n2hwxl272.webp",
+          "thumb": "images/pmye3mgfx3651b/mye3n2hwxl272-thumb.webp",
+          "lqip": "data:image/webp;base64,UklGRuQCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg9gAAAJAFAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglsAJ0gGboAWkjnSedPYAFPqpFKNQCX3/yE5RAoAP73euqxjsvaYC5fH/le5Tuh7OqVwoL2VYYstauQ+wMsbxPcptQsj+u8FE8Lf5yMUayN+AzSdfA+uRh/wrO6lOfAYiurao27zUURl6gN9Yb1/nJYgc2x/tBxWLgaUcf7DQ9yaCts/XxB4i2f4Dtu0z017NgOe4jptAvf+okT92D7de+yXzreIGYj+7zftdY35F91Ugqnv93f/nx2S5th8QZkf/jD9elubwqGTWCfM0EpVcae+0pBfqaUftiC1AAAAA==",
+          "wm": true,
+          "orig": "originals/pmye3mgfx3651b/mye3n2hwxl272.webp"
+        }
+      ],
+      "wireframes": [],
+      "tags": [
+        "clothing",
+        "cloth"
+      ],
+      "isNew": true
+    },
+    {
       "id": "pmwjmfy3ch3fzv",
       "slug": "chainsaw-man",
       "title": "Chainsaw Man",
